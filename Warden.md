@@ -209,7 +209,7 @@ Will toggle emergency mode
 * `send-to-monitor`  
 Will send a message to Defender's monitor, `[p]df monitor`  
 **Accepts:** A string representing the message to send. Supports context variables.  
-**Context:** A bool (true or false), representing whether emergency mode should be enabled or disabled  
+**Context:** Any  
 * `dm`  
 Will DM a user-defined ID. This is a special command: 2 parameters must be present for it to be valid.  
 **Accepts:** A list containing 2 elements: ID of the user, content of the message. Supports context variables.  
