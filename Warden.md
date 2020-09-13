@@ -231,8 +231,8 @@ The user's mention
 The user's nickname. "None" if not set.  
 * `$user_created_at`  
 The date and time in which the user created the account.    
-* `$user_joined_at`
-The date and time in which the user joined the server.    
+* `$user_joined_at`  
+The date and time in which the user joined the server.  
 * `$message`  
 The message content.  
 * `$message_id`  
@@ -241,7 +241,7 @@ The message's ID.
 The date and time in which the message was created.  
 * `$attachment_filename`  
 The message attachment's filename, if any.  
-* `$attachment_url`
+* `$attachment_url`  
 The message attachment's url, if any.  
 * `$channel`  
 The channel's name in the form of #channel_name  
