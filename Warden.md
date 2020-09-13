@@ -116,11 +116,11 @@ Is `true` if any of patters that you list are found in the user's nickname
 **Context:** `user`  
 * `user-created-less-than`  
 Is `true` if the user's account was created less than X hours ago  
-**Accepts:** A number, defining the amount of hours to be checked  
+**Accepts:** A number, representing the amount of hours to be checked  
 **Context:** `user`  
 * `user-joined-less-than`  
 Is `true` if the user's has joined the server less than X hours ago  
-**Accepts:** A number, defining the amount of hours to be checked  
+**Accepts:** A number, representing the amount of hours to be checked  
 **Context:** `user`  
 * `user-has-default-avatar`  
 Will check if the user has a default Discord avatar  
@@ -135,7 +135,7 @@ Is `true` if the user's has joined the server less than X hours ago
 * `in-emergency-mode`  
 Will check if the server is in emergency mode, either manual or automatic  
 **Accepts:** A bool (true or false)    
-**Context:** none  
+**Context:** Any  
 * `user-has-any-role-in`  
 Is `true` if the user belongs to any of these roles in the list  
 **Accepts:** A list of role names or IDs  
@@ -147,6 +147,107 @@ Will check if the user is a staff member
 **Context:** `user`  
 
 ## Actions
-The following are all the actions that you can use in a rule
-
+* `dm-user`  
+Will DM the user in the context  
+**Accepts:** A string. Supports context variables.  
+**Context:** `user`  
+* `set-user-nickname`  
+Will change the nickname of a user  
+**Accepts:** A string representing the new nickname to set  
+**Context:** `user`  
+* `delete-user-message`  
+Will delete the user's message  
+**Accepts:** Nothing    
+**Context:** `message`  
+* `add-roles-to-user`  
+Will assign the listed roles to the user  
+**Accepts:** A list of roles (names / IDs)  
+**Context:** `user`  
+* `remove-roles-from-user`  
+Will remove the listed roles from the user  
+**Accepts:** A list of roles (names / IDs)  
+**Context:** `user`  
+* `ban-user-and-delete`  
+Will ban the user from the server and delete X days worth of messages  
+**Accepts:** A number representing the days worth of messages to delete  
+**Context:** `user`  
+* `kick-user`  
+Will kick the user from the server  
+**Accepts:** Nothing  
+**Context:** `user`  
+* `softban-user`  
+Will kick the user from the server and delete X days worth of messages  
+**Accepts:** A number representing the days worth of messages to delete  
+**Context:** `user`  
+* `notify-staff`  
+Will send a message in the channel designated for notifications  
+**Accepts:** A string representing the message to send. Supports context variables.  
+**Context:** Any  
+* `notify-staff-and-ping`  
+Will send a message in the channel designated for notifications along with a staff role ping  
+**Accepts:** A string representing the message to send. Supports context variables.  
+**Context:** Any  
+* `send-mod-log`  
+Will create a new mod-log case of the last expel action issued by the rule  
+**Accepts:** A string representing the message to send. Supports context variables.  
+**Context:** Any  
+* `send-in-channel`  
+Will send a message in the same channel as the context's messsage  
+**Accepts:** A string representing the message to send. Supports context variables.  
+**Context:** `message`  
+* `enable-emergency-mode`  
+Will toggle emergency mode  
+**Accepts:** A bool (true or false), representing whether emergency mode should be enabled or disabled  
+**Context:** Any  
+* `send-to-monitor`  
+Will send a message to Defender's monitor, `[p]df monitor`  
+**Accepts:** A string representing the message to send. Supports context variables.  
+**Context:** A bool (true or false), representing whether emergency mode should be enabled or disabled  
+* `dm`  
+Will DM a user-defined ID. This is a special command: 2 parameters must be present for it to be valid.  
+**Accepts:** A list containing 2 elements: ID of the user, content of the message. Supports context variables.  
+**Context:** Any  
+* `no-op`  
+Does nothing. Useful only for testing a rule's conditions with `[p]df warden run`  
+**Accepts:** Nothing  
+**Context:** Any  
 ## Context variables
+For more informations see [context](#context)
+* `$action_name`  
+The action's name  
+* `$guild`  
+The guild's name  
+* `$guild_id`  
+The guild's ID  
+* `$user`  
+The user's name + the discriminator  
+* `$user_name`  
+The user's name  
+* `$user_id`  
+The user's ID  
+* `$user_mention`  
+The user's mention  
+* `$user_nickname`  
+The user's nickname. "None" if not set.  
+* `$user_created_at`  
+The date and time in which the user created the account.    
+* `$user_joined_at`
+The date and time in which the user joined the server.    
+* `$message`  
+The message content.  
+* `$message_id`  
+The message's ID.  
+* `$message_created_at`  
+The date and time in which the message was created.  
+* `$attachment_filename`  
+The message attachment's filename, if any.  
+* `$attachment_url`
+The message attachment's url, if any.  
+* `$channel`  
+The channel's name in the form of #channel_name  
+* `$channel_name`  
+The channel's name  
+* `$channel_id`  
+The channel's ID  
+* `$channel_mention`  
+The channel's mention  
