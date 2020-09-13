@@ -41,7 +41,7 @@ No particular reason: I just really dislike HairySpider#9999.
 
 ### Defining a more complex rule
 This first rule was very basic. What if, instead, we wanted to outright **ban** any user that mentions spiders *OR* has the word spider in their username/nickname, like our friend HairySpider#9999?  
-But, since we are also hindered by a conscience, we want to give time for new users to read the #rules channel, so we'll make sure to only punish infidels who are knowingly breaking the rules.  
+But, since we are also hindered by a conscience, we want to give new users time to read the #rules channel, so we'll make sure to only punish infidels who are knowingly breaking the rules.  
 Finally, the ruling class, staff members, must be free to discuss the enemy of the state without ever getting banned themselves.  
 Wow, this got complicated fast huh? Luckily this is where *condition blocks* come to our aid.  
 
@@ -91,7 +91,62 @@ As you can see condition blocks are a nice to have when you need a slightly more
 **Available context:** user  
 
 ## Conditions
-The following are all the conditions that you can use in a rule
+* `message-matches-any`  
+Is `true` if any of patters that you list are found in the message's context  
+**Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
+**Context:** `message`  
+* `message-has-attachment`  
+Will check if the message contains an attachment  
+**Accepts:** A bool (true or false)    
+**Context:** `message`  
+* `message-contains-invite`  
+Will check if the message contains a standard Discord invite  
+**Accepts:** A bool (true or false)    
+**Context:** `message`  
+* `message-contains-media`  
+Will check if the message contains any media link  (picture or video)  
+**Accepts:** A bool (true or false)    
+* `username-matches-any`  
+Is `true` if any of patters that you list are found in the user's username  
+**Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
+**Context:** `user`  
+* `nickname-matches-any`  
+Is `true` if any of patters that you list are found in the user's nickname  
+**Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
+**Context:** `user`  
+* `user-created-less-than`  
+Is `true` if the user's account was created less than X hours ago  
+**Accepts:** A number, defining the amount of hours to be checked  
+**Context:** `user`  
+* `user-joined-less-than`  
+Is `true` if the user's has joined the server less than X hours ago  
+**Accepts:** A number, defining the amount of hours to be checked  
+**Context:** `user`  
+* `user-has-default-avatar`  
+Will check if the user has a default Discord avatar  
+**Accepts:** A bool (true or false)  
+**Context:** `user`  
+**Example:** `user-has-default-avatar: true` will be `true` if the profile picture is a default one  
+* `channel-matches-any`  
+Is `true` if the user's has joined the server less than X hours ago  
+**Accepts:** A list of channel's name or IDs  
+**Context:** `message`  
+**Example:** `channel-matches-any: [general, testing, 483223782]` will be `true` if the message was sent in any of these channels  
+* `in-emergency-mode`  
+Will check if the server is in emergency mode, either manual or automatic  
+**Accepts:** A bool (true or false)    
+**Context:** none  
+* `user-has-any-role-in`  
+Is `true` if the user belongs to any of these roles in the list  
+**Accepts:** A list of role names or IDs  
+**Context:** `user`  
+**Example:** `user-has-any-role-in: [12345678, spider-fighter]` will be `true` if the user belongs to any of these roles  
+* `is-staff`  
+Will check if the user is a staff member  
+**Accepts:** A bool (true or false)    
+**Context:** `user`  
 
 ## Actions
 The following are all the actions that you can use in a rule
+
+## Context variables
