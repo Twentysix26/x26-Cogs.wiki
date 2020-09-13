@@ -1,5 +1,12 @@
 # Warden
-## Crash course
+
+* [An introduction to Warden](#an-introduction-to-warden)
+* [Events](#events)
+* [Conditions](#conditions)
+* [Actions](#actions)
+* [Context variables](#actions)
+
+## An introduction to Warden
 Warden is the most versatile module that you can find in Defender.  
 It allows you to define custom rules by combining a rich set of events, conditions and actions.  
 Need to filter messages only in certain channels? Or maybe rename people meeting very specific requirements? Warden got you covered!
