@@ -25,9 +25,9 @@ do:
 And now let's break this down.  
 * `name` is the name of this rule. Every rule that you add will have an unique name to tell them apart. If you try to add a rule with a name that is already registered a confirmation will be asked before proceeding with overwrite.  
 * `rank` is the highest rank that this rule will target. As explained in `[p]df status`, Rank 1 is the highest rank there is. This means that every message that is sent will be targeted, even staff's.
-* `event` is *when* this rule will enter into effect. There are currently 4 events available.
-* `if` is the section where the *conditions* are defined. It supports both basic condition and special condition blocks (we'll get to that later). Every condition (and condition block) must resolve to `true` for the rule's action to be executed.
-* `do` is the section where the *actions* are defined. Actions are ordered and will be executed in the order you have defined them. If one of them errors out for whatever reason, the action's execution will stop. You can monitor errors in `[p]df monitor`.  
+* `event` is *when* this rule will enter into effect. There are currently 4 [events](#events) available.
+* `if` is the section where the [conditions](#conditions) are defined. It supports both basic condition and special condition blocks (we'll get to that later). Every condition (and condition block) must resolve to `true` for the rule's action to be executed.
+* `do` is the section where the [actions](#actions) are defined. Actions are ordered and will be executed in the order you have defined them. If one of them errors out for whatever reason, the action's execution will stop. You can monitor errors in `[p]df monitor`.  
 
 The condition `message-matches-any` takes the message in the *context* and analyzes its content. Here we have put the word spider surrounded by the wildcard `*`: this means that the word spider simply being present in a message is enough for this condition to pass.
 
@@ -57,8 +57,9 @@ At the time of writing there are three condition blocks:
 * `if-all`
 * `if-not`  
 
-For `if-all` to pass, every condition that is inside this block must be **true**.  
-Every condition contained by `if-not` must be **false**  
+When a rule is processed, conditions blocks are individually resolved to **true** or **false**.  
+For `if-all` to pass, every condition that it contains must be **true**.  
+Every condition contained in `if-not` must resolve to **false**.   
 And as you can probably guess by now, a single **true** condition inside `if-any` is enough for it to pass.
 ```yaml
 name: spiders-are-spooky
