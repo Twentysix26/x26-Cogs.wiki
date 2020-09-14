@@ -12,7 +12,8 @@ It allows you to define custom rules by combining a rich set of events, conditio
 Need to filter messages only in certain channels? Or maybe rename people meeting very specific requirements? Warden got you covered!
 ### Rule format: a basic example
 Rules can be written in the YAML language and must be structured in a very specific way to be deemed a valid rule.  
-Let's start with a basic example: you have an innate fear of spiders and you wish to delete any message that mentions them.
+Let's start with a basic scenario: you have an innate fear of spiders and you wish to delete any message that mentions them.  
+So, without further ado, you add this rule through `[p]df warden add`
 ```yaml
 name: spiders-are-spooky
 rank: 1
@@ -83,6 +84,14 @@ Additionally, a mod-log entry for this last ban will be posted, condemning the a
 Our Orwellian quest of never ever allowing the S word to be used in our community again is now completed.
 
 As you can see condition blocks are a nice to have when you need a slightly more complex logic but remember that they're not mandatory, you can choose to use them only when you truly need to.
+
+### A quick recap
+
+Rules are triggered when the specified event takes place.  
+The user's rank (if applicable, not every event has a user context) will be matched against the one defined in the rule.  
+After that, the conditions will be evaluated and finally, if the conditions have passed, Warden will start processing the actions one by one.  
+If any of the actions fail execution will stop and the error will be reported in `[p]df monitor`.  
+Rules currently have no order of execution.
 
 ## Events
 * `on-message`  
