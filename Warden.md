@@ -170,7 +170,7 @@ Will DM the user in the context
 **Context:** `user`  
 * `set-user-nickname`  
 Will change the nickname of a user  
-**Accepts:** A string representing the new nickname to set  
+**Accepts:** A string representing the new nickname to set. Supports context variables.  
 **Context:** `user`  
 * `delete-user-message`  
 Will delete the user's message  
