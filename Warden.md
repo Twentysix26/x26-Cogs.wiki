@@ -206,7 +206,7 @@ Will send a message in the channel designated for notifications along with a sta
 **Context:** Any  
 * `send-mod-log`  
 Will create a new mod-log case of the last expel action issued by the rule  
-**Accepts:** A string representing the message to send. Supports context variables.  
+**Accepts:** A string representing the reason of the expel action. Supports context variables.  
 **Context:** Any  
 * `send-in-channel`  
 Will send a message in the same channel as the context's messsage  
