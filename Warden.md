@@ -193,8 +193,8 @@ Will kick the user from the server
 **Accepts:** Nothing  
 **Context:** `user`  
 * `softban-user`  
-Will kick the user from the server and delete X days worth of messages  
-**Accepts:** A number representing the days worth of messages to delete  
+Will kick the user from the server and delete 1 days worth of messages  
+**Accepts:** Nothing  
 **Context:** `user`  
 * `notify-staff`  
 Will send a message in the channel designated for notifications  
