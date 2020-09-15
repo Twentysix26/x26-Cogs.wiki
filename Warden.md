@@ -93,6 +93,12 @@ After that, the conditions will be evaluated and finally, if the conditions have
 If any of the actions fail execution will stop and the error will be reported in `[p]defender monitor`.  
 Rules currently have no order of execution.
 
+### Final notes
+
+Rules give you complete freedom by design.  
+In that last example even *trusted roles* and *helper roles* aren't protected: if they pass the conditions they will be targeted by the actions.  
+Be careful when you design the logic of a rule with drastic actions such as bans. The parameter **rank** is there to help you protect categories of users: trusted users, helper users and staff will always be immune if you set the rank to at least level 2.
+
 ## Events
 * `on-message`  
 **Triggered when:** a new message is sent  
@@ -220,8 +226,8 @@ Will toggle emergency mode
 Will send a message to Defender's monitor, `[p]defender monitor`  
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** Any  
-* `dm`  
-Will DM a user-defined ID. This is a special command: 2 parameters must be present for it to be valid.  
+* `send-dm`  
+Will DM a user-defined ID.  
 **Accepts:** A list containing 2 elements: ID of the user, content of the message. Supports context variables.  
 **Context:** Any  
 * `no-op`  
