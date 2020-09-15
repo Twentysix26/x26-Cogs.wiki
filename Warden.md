@@ -13,7 +13,7 @@ Need to filter messages only in certain channels? Or maybe rename people meeting
 ### Rule format: a basic example
 Rules can be written in the YAML language and must be structured in a very specific way to be deemed a valid rule.  
 Let's start with a basic scenario: you have an innate fear of spiders and you wish to delete any message that mentions them.  
-So, without further ado, you add this rule through `[p]df warden add`
+So, without further ado, you add this rule through `[p]defender warden add`
 ```yaml
 name: spiders-are-spooky
 rank: 1
@@ -25,10 +25,10 @@ do:
 ```
 And now let's break this down.  
 * `name` is the name of this rule. Every rule that you add will have an unique name to tell them apart. If you try to add a rule with a name that is already registered a confirmation will be asked before proceeding with overwrite.  
-* `rank` is the highest rank that this rule will target. As explained in `[p]df status`, Rank 1 is the highest rank there is. This means that every message that is sent will be targeted, even staff's.
+* `rank` is the highest rank that this rule will target. As explained in `[p]defender status`, Rank 1 is the highest rank there is. This means that every message that is sent will be targeted, even staff's.
 * `event` is *when* this rule will enter into effect. There are currently 4 [events](#events) available.
 * `if` is the section where the [conditions](#conditions) are defined. It supports both basic condition and special condition blocks (we'll get to that later). Every condition (and condition block) must resolve to `true` for the rule's action to be executed.
-* `do` is the section where the [actions](#actions) are defined. Actions are ordered and will be executed in the order you have defined them. If one of them errors out for whatever reason, the action's execution will stop. You can monitor errors in `[p]df monitor`.  
+* `do` is the section where the [actions](#actions) are defined. Actions are ordered and will be executed in the order you have defined them. If one of them errors out for whatever reason, the action's execution will stop. You can monitor errors in `[p]defender monitor`.  
 
 The condition `message-matches-any` takes the message in the *context* and analyzes its content. Here we have put the word spider surrounded by the wildcard `*`: this means that the word spider simply being present in a message is enough for this condition to pass.
 
@@ -90,7 +90,7 @@ As you can see condition blocks are a nice to have when you need a slightly more
 Rules are triggered when the specified event takes place.  
 The user's rank (if applicable, not every event has a user context) will be matched against the one defined in the rule.  
 After that, the conditions will be evaluated and finally, if the conditions have passed, Warden will start processing the actions one by one.  
-If any of the actions fail execution will stop and the error will be reported in `[p]df monitor`.  
+If any of the actions fail execution will stop and the error will be reported in `[p]defender monitor`.  
 Rules currently have no order of execution.
 
 ## Events
@@ -104,7 +104,7 @@ Rules currently have no order of execution.
 **Triggered when:** the server enters a state of emergency, either automatic or manual   
 **Available context:** none  
 * `manual`  
-**Triggered when:** the rule is manually run by an admin with `[p]df warden run`   
+**Triggered when:** the rule is manually run by an admin with `[p]defender warden run`   
 **Available context:** user  
 
 ## Conditions
@@ -217,7 +217,7 @@ Will toggle emergency mode
 **Accepts:** A bool (true or false), representing whether emergency mode should be enabled or disabled  
 **Context:** Any  
 * `send-to-monitor`  
-Will send a message to Defender's monitor, `[p]df monitor`  
+Will send a message to Defender's monitor, `[p]defender monitor`  
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** Any  
 * `dm`  
@@ -225,7 +225,7 @@ Will DM a user-defined ID. This is a special command: 2 parameters must be prese
 **Accepts:** A list containing 2 elements: ID of the user, content of the message. Supports context variables.  
 **Context:** Any  
 * `no-op`  
-Does nothing. Useful only for testing a rule's conditions with `[p]df warden run`  
+Does nothing. Useful only for testing a rule's conditions with `[p]defender warden run`  
 **Accepts:** Nothing  
 **Context:** Any  
 ## Context variables
