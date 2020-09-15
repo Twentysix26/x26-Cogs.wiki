@@ -210,6 +210,10 @@ Will send a message in the channel designated for notifications
 Will send a message in the channel designated for notifications along with a staff role ping  
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** Any  
+* `notify-staff-with-embed`  
+Will send a message with embed in the channel designated for notifications  
+**Accepts:** A list containing 2 elements: title of the embed, content of the embed. Supports context variables.    
+**Context:** Any  
 * `send-mod-log`  
 Will create a new mod-log case of the last expel action issued by the rule  
 **Accepts:** A string representing the reason of the expel action. Supports context variables.  
@@ -262,6 +266,8 @@ The message content.
 The message's ID.  
 * `$message_created_at`  
 The date and time in which the message was created.  
+* `$message_link`  
+The URL pointing to the message  
 * `$attachment_filename`  
 The message attachment's filename, if any.  
 * `$attachment_url`  
