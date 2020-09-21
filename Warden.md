@@ -26,7 +26,8 @@ do:
 And now let's break this down.  
 * `name` is the name of this rule. Every rule that you add will have an unique name to tell them apart. If you try to add a rule with a name that is already registered a confirmation will be asked before proceeding with overwrite.  
 * `rank` is the highest rank that this rule will target. As explained in `[p]defender status`, Rank 1 is the highest rank there is. This means that every message that is sent will be targeted, even staff's.
-* `event` is *when* this rule will enter into effect. There are currently 4 [events](#events) available.
+* `event` is *when* this rule will enter into effect. There are currently 5 [events](#events) available.  
+   A rule can also be defined with multiple events by using a list, example: `[on-message, on-message-edit]`
 * `if` is the section where the [conditions](#conditions) are defined. It supports both basic condition and special condition blocks (we'll get to that later). Every condition (and condition block) must resolve to `true` for the rule's action to be executed.
 * `do` is the section where the [actions](#actions) are defined. Actions are ordered and will be executed in the order you have defined them. If one of them errors out for whatever reason, the action's execution will stop. You can monitor errors in `[p]defender monitor`.  
 
@@ -102,6 +103,9 @@ Be careful when you design the logic of a rule with drastic actions such as bans
 ## Events
 * `on-message`  
 **Triggered when:** a new message is sent  
+**Available context:** message, user  
+* `on-message-edit`  
+**Triggered when:** a message is edited  
 **Available context:** message, user  
 * `on-user-join`  
 **Triggered when:** a new user joins the server  
