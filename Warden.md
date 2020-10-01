@@ -1,6 +1,7 @@
 # Warden
 
 * [An introduction to Warden](#an-introduction-to-warden)
+* [Advanced features](#advanced-features)
 * [Events](#events)
 * [Conditions](#conditions)
 * [Actions](#actions)
@@ -92,13 +93,29 @@ Rules are triggered when the specified event takes place.
 The user's rank (if applicable, not every event has a user context) will be matched against the one defined in the rule.  
 After that, the conditions will be evaluated and finally, if the conditions have passed, Warden will start processing the actions one by one.  
 If any of the actions fail execution will stop and the error will be reported in `[p]defender monitor`.  
-Rules currently have no order of execution.
+Rules can have an order of execution. See [advanced features](#advanced-features) for more informations.
 
 ### Final notes
 
 Rules give you complete freedom by design.  
 In that last example even *trusted roles* and *helper roles* aren't protected: if they pass the conditions they will be targeted by the actions.  
 Be careful when you design the logic of a rule with drastic actions such as bans. The parameter **rank** is there to help you protect categories of users: trusted users, helper users and staff will always be immune if you set the rank to at least level 2.
+## Advanced features
+### Execution order
+The rules that you add do not have any guaranteed order of execution. You can change this, however, for example to make sure that a particular rule is always executed first (or after all your other ordered rules): this is done with the optional `priority` parameter.  
+Priority can be a number between 1 and 999. When something happens, Defender gathers all the rules that you have added for that particular event and reorders them based on the priority parameter. Rules that lack a priority parameter will always be executed last, in an unordered manner.  
+Defender will not stop you from defining multiple rules with the same priority: this is fine for rules that are for different events as they won't "conflict" with each other, however be mindful of that when you set up prioritized rules for a single event.  
+This is how you define a rule with priority:
+```yaml
+name: always-first
+rank: 1
+priority: 1
+event: on-message
+if:
+  - message-matches-any: ["*"]
+do:
+  - send-to-monitor: "I'm 1st!"
+```
 
 ## Events
 * `on-message`  
