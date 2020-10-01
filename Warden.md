@@ -107,8 +107,14 @@ Be careful when you design the logic of a rule with drastic actions such as bans
 * `on-message-edit`  
 **Triggered when:** a message is edited  
 **Available context:** message, user  
+* `on-message-delete`  
+**Triggered when:** a message is deleted  
+**Available context:** message, user  
 * `on-user-join`  
 **Triggered when:** a new user joins the server  
+**Available context:** user  
+* `on-user-leave`  
+**Triggered when:** a user leaves the server  
 **Available context:** user  
 * `on-emergency`  
 **Triggered when:** the server enters a state of emergency, either automatic or manual   
@@ -133,6 +139,15 @@ Will check if the message contains a standard Discord invite
 * `message-contains-media`  
 Will check if the message contains any media link  (picture or video)  
 **Accepts:** A bool (true or false)    
+**Context:** `message`  
+* `message-contains-more-than-mentions`  
+Will check if the message contains more than X mentions.  
+**Accepts:** A number representing the number of mentions  
+**Context:** `message`  
+* `message-contains-more-than-unique-mentions`  
+Will check if the message contains more than X unique mentions. As opposed to the non-unique variant the mentioned users are being counted, *not* just the mentions themselves.  
+**Accepts:** A number representing the number of unique mentions.  
+**Context:** `message`  
 * `username-matches-any`  
 Is `true` if any of patters that you list are found in the user's username  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
@@ -223,8 +238,12 @@ Will create a new mod-log case of the last expel action issued by the rule
 **Accepts:** A string representing the reason of the expel action. Supports context variables.  
 **Context:** Any  
 * `send-in-channel`  
-Will send a message in the same channel as the context's messsage  
+Will send a message in the same channel as the context's message  
 **Accepts:** A string representing the message to send. Supports context variables.  
+**Context:** `message`  
+* `set-channel-slowmode`  
+Will set (or deactivate) slowmode of the channel in the context's message  
+**Accepts:** A string representing the slowmode time. Some examples: '5 seconds', '2 minutes', '4 hours'. '0 seconds' will deactivate slowmode.   
 **Context:** `message`  
 * `enable-emergency-mode`  
 Will toggle emergency mode  
