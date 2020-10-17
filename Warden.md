@@ -274,6 +274,10 @@ Will send a message to Defender's monitor, `[p]defender monitor`
 Will DM a user-defined ID.  
 **Accepts:** A list containing 2 elements: ID of the user, content of the message. Supports context variables.  
 **Context:** Any  
+* `send-to-channel`  
+Will send a message to a user-defined channel.  
+**Accepts:** A list containing 2 elements: ID or name of the channel, content of the message. Supports context variables.  
+**Context:** Any  
 * `no-op`  
 Does nothing. Useful only for testing a rule's conditions with `[p]defender warden run`  
 **Accepts:** Nothing  
