@@ -5,7 +5,7 @@
 * [Events](#events)
 * [Conditions](#conditions)
 * [Actions](#actions)
-* [Context variables](#actions)
+* [Context variables](#context-variables)
 
 ## An introduction to Warden
 Warden is the most versatile module that you can find in Defender.  
