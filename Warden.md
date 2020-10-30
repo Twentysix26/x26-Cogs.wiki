@@ -6,6 +6,7 @@
 * [Conditions](#conditions)
 * [Actions](#actions)
 * [Context variables](#context-variables)
+* [Examples](#examples)
 
 ## An introduction to Warden
 Warden is the most versatile module that you can find in Defender.  
@@ -324,3 +325,40 @@ The channel's name
 The channel's ID  
 * `$channel_mention`  
 The channel's mention  
+
+## Examples
+This rule renames users who are attempting to hoist. Hoisting means prepending an exclamation mark to the username with the purpose of showing up at the top of the user list. This rule can also be manually run against every server member (`[p]def warden run`). Trusted users, staff and users who already have a nickname are ignored.
+```yaml
+rank: 2
+name: dehoist
+event: [on-user-join, manual]
+if:
+  - username-matches-any: ["!*"]
+  - if-not:
+      - nickname-matches-any: ["*"]
+do:
+  - set-user-nickname: "no hoisting"
+```
+This rule prevents new users (rank 4) from sending attachments. Staff is also notified about the deletion and is being given precise context about where that happened.
+```yaml
+rank: 4
+name: no-attachments-rank4
+event: [on-message, on-message-edit]
+if:
+  - message-has-attachment: true
+do:
+  - delete-user-message:
+  - send-in-channel: "$user_mention Sorry, you are not allowed to send attachments."
+  - notify-staff-with-embed: ["Attachment removed", "New user $user_mention attempted to send an attachment in $channel_mention\nMessage content, if any: $message\n[Click to jump]($message_link)"]
+```
+This rule bans any user (except trusted users and staff) who mentions at least 15 different people.
+```yaml
+rank: 2
+name: mention-ban-rank2
+event: [on-message]
+if:
+  - message-contains-more-than-unique-mentions: 14
+do:
+  - ban-user-and-delete: 1
+  - send-mod-log: "User banned for mentioning too many people."
+```
