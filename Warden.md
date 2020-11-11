@@ -150,6 +150,11 @@ Is `true` if any of patters that you list are found in the message's context
 Will check if the message contains an attachment  
 **Accepts:** A bool (true or false)    
 **Context:** `message`  
+* `message-contains-url`  
+Will check if the message contains a clickable URL.  
+Note: URLs lacking a protocol (http/https) will not be detected.  
+**Accepts:** A bool (true or false)    
+**Context:** `message`  
 * `message-contains-invite`  
 Will check if the message contains a standard Discord invite  
 **Accepts:** A bool (true or false)    
@@ -192,6 +197,10 @@ Is `true` if the user's has joined the server less than X hours ago
 **Accepts:** A list of channel's name or IDs  
 **Context:** `message`  
 **Example:** `channel-matches-any: [general, testing, 483223782]` will be `true` if the message was sent in any of these channels  
+* `channel-is-public`  
+Will check if the message was sent in a publicly viewable channel.  
+**Accepts:** A bool (true or false)    
+**Context:** `message`  
 * `in-emergency-mode`  
 Will check if the server is in emergency mode, either manual or automatic  
 **Accepts:** A bool (true or false)    
