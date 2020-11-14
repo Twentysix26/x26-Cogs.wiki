@@ -117,6 +117,32 @@ if:
 do:
   - send-to-monitor: "I'm 1st!"
 ```
+### Heat level
+Conditions give you a way to have your rules only execute under very specific conditions. However, what if, for example, we want our rule to execute after an user triggered some other rule a defined amount of times? That's where the heat level system comes in handy.  
+Imagine that each user has an invisible bar, just like an health bar in videogames, where their heat level is being tracked:  
+
+`[____________________]`  
+
+This bar can contain a maximum of 100 heat points. Normally it is empty. Through rule actions you can assign points to this bar. Each point has a definite lifetime and you decide how much that is:  
+
+`add-user-heatpoint: 10s`  (also accepts minutes and hours. Up to 24 hours)  
+`[X___________________]`  
+
+After 10 seconds have elapsed, the bar will go back to being empty. You can also assign multiple heatpoints with the same lifetime:  
+
+`add-user-heatpoints: [5, 10m]`  
+`[XXXXX_______________]`  
+
+And in case you want to empty the bar:  
+`empty-user-heat:`  
+
+But how do you check for heat points in rules? With conditions:  
+`user-heat-is: 5`
+or  
+`user-heat-more-than: 2`
+
+You may want to first assign heatpoints and *then*, in a separate rule, check the heat level. Since rules are normally executed in an unordered manner, remember to use the [priority parameter](#execution-order) to make sure that your heat-assigning rules are executed first.  
+Channels also have heat levels and they work the same way as users'. You can find all the related conditions and actions in the sections below plus some handy [examples](#examples) at the bottom.  
 
 ## Events
 * `on-message`  
@@ -214,6 +240,22 @@ Is `true` if the user belongs to any of these roles in the list
 Will check if the user is a staff member  
 **Accepts:** A bool (true or false)    
 **Context:** `user`  
+* `user-heat-is`  
+Is `true` if the user has the specified [heat level](#heat-level)  
+**Accepts:** A number between 0 and 100    
+**Context:** `user`  
+* `user-heat-more-than`  
+Is `true` if the user exceeds the specified [heat level](#heat-level)  
+**Accepts:** A number between 0 and 100    
+**Context:** `user`  
+* `channel-heat-is`  
+Is `true` if the channel has the specified [heat level](#heat-level)  
+**Accepts:** A number between 0 and 100    
+**Context:** `message`  
+* `channel-heat-more-than`  
+Is `true` if the channel exceeds the specified [heat level](#heat-level)  
+**Accepts:** A number between 0 and 100    
+**Context:** `message`  
 
 ## Actions
 * `dm-user`  
@@ -292,6 +334,35 @@ Will send a message to a user-defined channel.
 Does nothing. Useful only for testing a rule's conditions with `[p]defender warden run`  
 **Accepts:** Nothing  
 **Context:** Any  
+* `add-user-heatpoint`  
+Adds a single heat point with the specified lifetime to the user's [heat level](#heat-level)  
+**Accepts:** A string representing the heat point's lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Context:** `user`  
+**Example:** `add-user-heatpoint: 5 seconds` `add-user-heatpoint: 1m`  
+* `add-user-heatpoints`  
+Adds multiple heat points with the specified lifetime to the user's [heat level](#heat-level)  
+**Accepts:** A list containing two elements: the amount of heatpoints to assign (1-100) and a string representing the heat points' lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Context:** `user`  
+**Example:** `add-user-heatpoints: [10, 5 seconds]` `add-user-heatpoints: [2, 1m]`  
+* `add-channel-heatpoint`  
+Adds a single heat point with the specified lifetime to the channel's [heat level](#heat-level)  
+**Accepts:** A list containing two elements: the amount of heatpoints to assign (1-100) and a string representing the heat points' lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Context:** `message`  
+**Example:** `add-channel-heatpoint: 5 seconds` `add-channel-heatpoint: 1m`  
+* `add-channel-heatpoints`  
+Adds multiple heat points with the specified lifetime to the channel's [heat level](#heat-level)  
+**Accepts:** A list containing two elements: the amount of heatpoints to assign (1-100) and a string representing the heat points' lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Context:** `message`  
+**Example:** `add-channel-heatpoints: [10, 5 seconds]` `add-channel-heatpoints: [2, 1m]`  
+* `empty-user-heat`  
+Sets the user's [heat level](#heat-level) to 0  
+**Accepts:** Nothing  
+**Context:** `user`  
+* `empty-channel-heat`  
+Sets the channel's [heat level](#heat-level) to 0  
+**Accepts:** Nothing  
+**Context:** `message`  
+
 ## Context variables
 For more informations see [context](#context)
 * `$action_name`  
@@ -314,6 +385,8 @@ The user's nickname. "None" if not set.
 The date and time in which the user created the account.    
 * `$user_joined_at`  
 The date and time in which the user joined the server.  
+* `$user_heat`  
+The user's [heat level](#heat-level)  
 * `$message`  
 The message content.  
 * `$message_id`  
@@ -334,6 +407,8 @@ The channel's name
 The channel's ID  
 * `$channel_mention`  
 The channel's mention  
+* `$channel_heat`  
+The channel's [heat level](#heat-level)  
 
 ## Examples
 This rule renames users who are attempting to hoist. Hoisting means prepending an exclamation mark to the username with the purpose of showing up at the top of the user list. This rule can also be manually run against every server member (`[p]def warden run`). Trusted users, staff and users who already have a nickname are ignored.
@@ -370,4 +445,27 @@ if:
 do:
   - ban-user-and-delete: 1
   - send-mod-log: "User banned for mentioning too many people."
+```
+The following two rules take advantage of the [heat level](#heat-level) system to kick a user after 3 infractions. Notice the `priority` parameter in the first rule.  
+```yaml
+rank: 2
+name: bad-word
+priority: 1
+event: on-message
+if:
+  - message-matches-any: ["*b?d w?rd*"]
+do:
+  - delete-user-message:
+  - send-in-channel: "No bad word here!"
+  - add-user-heatpoint: 1h
+```
+
+```yaml
+rank: 2
+name: check-heat
+event: on-message
+if:
+  - user-heat-is: 3
+do:
+  - kick-user:
 ```
