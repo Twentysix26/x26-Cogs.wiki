@@ -128,7 +128,7 @@ This bar can contain a maximum of 100 heat points. Normally it is empty. Through
 `add-user-heatpoint: 10s`  (also accepts minutes and hours. Up to 24 hours)  
 `[X___________________]`  
 
-After 10 seconds have elapsed, the bar will go back to being empty. You can also assign multiple heatpoints with the same lifetime:  
+After 10 seconds have elapsed, the bar will go back to being empty. You can also assign multiple heatpoints at once with the same lifetime:  
 
 `add-user-heatpoints: [5, 10m]`  
 `[XXXXX_______________]`  
