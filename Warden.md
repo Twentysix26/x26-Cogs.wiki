@@ -346,7 +346,7 @@ Adds multiple heat points with the specified lifetime to the user's [heat level]
 **Example:** `add-user-heatpoints: [10, 5 seconds]` `add-user-heatpoints: [2, 1m]`  
 * `add-channel-heatpoint`  
 Adds a single heat point with the specified lifetime to the channel's [heat level](#heat-level)  
-**Accepts:** A list containing two elements: the amount of heatpoints to assign (1-100) and a string representing the heat points' lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Accepts:** A string representing the heat point's lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
 **Context:** `message`  
 **Example:** `add-channel-heatpoint: 5 seconds` `add-channel-heatpoint: 1m`  
 * `add-channel-heatpoints`  
