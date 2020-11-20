@@ -197,6 +197,14 @@ Will check if the message contains more than X mentions.
 Will check if the message contains more than X unique mentions. As opposed to the non-unique variant the mentioned users are being counted, *not* just the mentions themselves.  
 **Accepts:** A number representing the number of unique mentions.  
 **Context:** `message`  
+* `message-contains-more-than-emojis`  
+Will check if the message contains more than X emojis. **Important:** emojis with [modifiers](https://en.wikipedia.org/wiki/Emoticons_(Unicode_block)#Emoji_modifiers), such as a thumbs up emoji with custom skin color, will be considered 2 separate emojis.  
+**Accepts:** A number representing the number of emojis.  
+**Context:** `message`  
+* `message-has-more-than-characters`  
+Will check if the message contains more than X characters. Emojis and custom emojis will be considered a single character. Mentions, both users and channels, are counted too.  
+**Accepts:** A number representing the number of characters.  
+**Context:** `message`  
 * `username-matches-any`  
 Is `true` if any of patters that you list are found in the user's username  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
