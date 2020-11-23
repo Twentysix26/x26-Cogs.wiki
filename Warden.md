@@ -226,7 +226,14 @@ Will check if the user has a default Discord avatar
 **Accepts:** A bool (true or false)  
 **Context:** `user`  
 **Example:** `user-has-default-avatar: true` will be `true` if the profile picture is a default one  
-* `channel-matches-any`  
+* `user-has-sent-less-than-messages`  
+Will check if the user has sent less than X messages in the server. **Important:** Defender, by default, counts how many messages a user sends in a server. This does *not* check the real total number of messages a user has sent in a server since its creation.  
+**Accepts:** A number representing the number of messages  
+**Context:** `user`  
+* `user-is-rank`  
+Will check if the user is the specified rank. This condition allows for *rank-specific* Warden rules and grants more granular control compared to the standard `rank` parameter, which merely indicates the maximum rank a rule will have effect on.  
+**Accepts:** A number representing the rank the user must belong to  
+**Context:** `user`  
 Is `true` if the user's has joined the server less than X hours ago  
 **Accepts:** A list of channel's name or IDs  
 **Context:** `message`  
