@@ -234,8 +234,8 @@ Will check if the user has sent less than X messages in the server. **Important:
 Will check if the user is the specified rank. This condition allows for *rank-specific* Warden rules and grants more granular control compared to the standard `rank` parameter, which merely indicates the maximum rank a rule will have effect on.  
 **Accepts:** A number representing the rank the user must belong to  
 **Context:** `user`  
-Is `true` if the user's has joined the server less than X hours ago  
-**Accepts:** A list of channel's name or IDs  
+* `channel-matches-any`  
+**Accepts:** A list of channel's names or IDs  
 **Context:** `message`  
 **Example:** `channel-matches-any: [general, testing, 483223782]` will be `true` if the message was sent in any of these channels  
 * `channel-is-public`  
