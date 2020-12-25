@@ -205,6 +205,11 @@ Will check if the message contains more than X emojis. **Important:** emojis wit
 Will check if the message contains more than X characters. Emojis and custom emojis will be considered a single character. Mentions, both users and channels, are counted too.  
 **Accepts:** A number representing the number of characters.  
 **Context:** `message`  
+* `user-id-matches-any`  
+Is `true` if any of the IDs that you list match the user's ID  
+**Accepts:** A list of IDs (numbers)  
+**Context:** `user`  
+**Example:** `user-id-matches-any: [123456789, 2626262626]`  
 * `username-matches-any`  
 Is `true` if any of patters that you list are found in the user's username  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
