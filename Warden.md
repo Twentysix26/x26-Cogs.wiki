@@ -190,12 +190,16 @@ Will check if the message contains any media link  (picture or video)
 **Accepts:** A bool (true or false)    
 **Context:** `message`  
 * `message-contains-more-than-mentions`  
-Will check if the message contains more than X mentions.  
+Will check if the message contains more than X user mentions.  
 **Accepts:** A number representing the number of mentions  
 **Context:** `message`  
 * `message-contains-more-than-unique-mentions`  
-Will check if the message contains more than X unique mentions. As opposed to the non-unique variant the mentioned users are being counted, *not* just the mentions themselves.  
+Will check if the message contains more than X unique user mentions. As opposed to the non-unique variant the mentioned users are being counted, *not* just the mentions themselves.  
 **Accepts:** A number representing the number of unique mentions.  
+**Context:** `message`  
+* `message-contains-more-than-role-pings`  
+Will check if the message contains more than X unique role mentions. Only mentions that result in a ping will be counted.  
+**Accepts:** A number representing the number of role mentions  
 **Context:** `message`  
 * `message-contains-more-than-emojis`  
 Will check if the message contains more than X emojis. **Important:** emojis with [modifiers](https://en.wikipedia.org/wiki/Emoticons_(Unicode_block)#Emoji_modifiers), such as a thumbs up emoji with custom skin color, will be considered 2 separate emojis.  
