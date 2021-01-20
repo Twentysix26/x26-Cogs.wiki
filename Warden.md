@@ -417,7 +417,9 @@ The date and time in which the user joined the server.
 * `$user_heat`  
 The user's [heat level](#heat-level)  
 * `$message`  
-The message content.  
+The raw message content. Mentions are automatically escaped.  
+* `$message_clean`  
+The message content. Mentions are transformed into the way the client shows it.  
 * `$message_id`  
 The message's ID.  
 * `$message_created_at`  
