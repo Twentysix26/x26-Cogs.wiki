@@ -436,6 +436,10 @@ The channel's name
 The channel's ID  
 * `$channel_mention`  
 The channel's mention  
+* `$channel_category`  
+The channel category's name, if any  
+* `$channel_category_id`  
+The channel category's id, if any  
 * `$channel_heat`  
 The channel's [heat level](#heat-level)  
 
