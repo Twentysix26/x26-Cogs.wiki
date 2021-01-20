@@ -244,10 +244,12 @@ Will check if the user is the specified rank. This condition allows for *rank-sp
 **Accepts:** A number representing the rank the user must belong to  
 **Context:** `user`  
 * `channel-matches-any`  
+Will check if the message was sent in any of the specified channels.  
 **Accepts:** A list of channel names or IDs  
 **Context:** `message`  
 **Example:** `channel-matches-any: [general, testing, 483223782]` will be `true` if the message was sent in any of these channels  
 * `category-matches-any`  
+Will check if the channel in which the message was sent belongs to any of the specified categories.  
 **Accepts:** A list of category names or IDs  
 **Context:** `message`  
 * `channel-is-public`  
