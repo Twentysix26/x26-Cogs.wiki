@@ -247,6 +247,9 @@ Will check if the user is the specified rank. This condition allows for *rank-sp
 **Accepts:** A list of channel's names or IDs  
 **Context:** `message`  
 **Example:** `channel-matches-any: [general, testing, 483223782]` will be `true` if the message was sent in any of these channels  
+* `category-matches-any`  
+**Accepts:** A list of category's names or IDs  
+**Context:** `message`  
 * `channel-is-public`  
 Will check if the message was sent in a publicly viewable channel.  
 **Accepts:** A bool (true or false)    
