@@ -169,8 +169,12 @@ Channels also have heat levels and they work the same way as users'. You can fin
 
 ## Conditions
 * `message-matches-any`  
-Is `true` if any of patters that you list are found in the message's context  
+Is `true` if any of patters that you list are found in the message's content  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
+**Context:** `message`  
+* `message-matches-regex`  
+Is `true` if the regex returns a match against the message's content  
+**Accepts:** A string representing a regular expression. Remember that `\` must be escaped: turn all `\` characters to `\\` when entering the rule.  
 **Context:** `message`  
 * `message-has-attachment`  
 Will check if the message contains an attachment  
@@ -218,9 +222,17 @@ Is `true` if any of the IDs that you list match the user's ID
 Is `true` if any of patters that you list are found in the user's username  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
 **Context:** `user`  
+* `username-matches-regex`  
+Is `true` if the regex returns a match against the user's username  
+**Accepts:** A string representing a regular expression. Remember that `\` must be escaped: turn all `\` characters to `\\` when entering the rule.  
+**Context:** `user`  
 * `nickname-matches-any`  
 Is `true` if any of patters that you list are found in the user's nickname  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
+**Context:** `user`  
+* `nickname-matches-regex`  
+Is `true` if the regex returns a match against the user's nickname  
+**Accepts:** A string representing a regular expression. Remember that `\` must be escaped: turn all `\` characters to `\\` when entering the rule.  
 **Context:** `user`  
 * `user-created-less-than`  
 Is `true` if the user's account was created less than X hours ago  
