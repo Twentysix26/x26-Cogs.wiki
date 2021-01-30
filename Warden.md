@@ -143,6 +143,23 @@ or
 
 You may want to first assign heatpoints and *then*, in a separate rule, check the heat level. Since rules are normally executed in an unordered manner, remember to use the [priority parameter](#execution-order) to make sure that your heat-assigning rules are executed first.  
 Channels also have heat levels and they work the same way as users'. You can find all the related conditions and actions in the sections below plus some handy [examples](#examples) at the bottom.  
+### Periodic rules  
+Periodic rules are rules that can be set to run automatically every once in a while. Just like manual rules, they run against the entire server userbase: every user that satisfies its conditions will be affected by it. They can be particularly useful for certain needs, such as enforcing name conventions.  
+A simple example:
+```yaml
+rank: 2
+name: dehoist-task
+event: [periodic]
+run-every: 15 minutes
+if:
+  - username-matches-any: ["!*"]
+  - if-not:
+      - nickname-matches-any: ["*"]
+do:
+  - set-user-nickname: "no hoisting"
+```
+This rule will run every 15 minutes (as defined by the mandatory `run-every` parameter) and will rename every user that has a name starting with an exclamation mark.  
+Keep in mind that a bot restart will reset the timer: the rule above, for example, will only run 15 minutes after the bot first starts.
 
 ## Events
 * `on-message`  
@@ -165,6 +182,9 @@ Channels also have heat levels and they work the same way as users'. You can fin
 **Available context:** none  
 * `manual`  
 **Triggered when:** the rule is manually run by an admin with `[p]defender warden run`   
+**Available context:** user  
+* `periodic`  
+**Triggered when:** the rule runs periodically, as defined by its own `run-every` parameter. The interval can be set between 5 minutes and 24 hours. See more info about [periodic rules](#periodic-rules).  
 **Available context:** user  
 
 ## Conditions
