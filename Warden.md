@@ -143,6 +143,23 @@ or
 
 You may want to first assign heatpoints and *then*, in a separate rule, check the heat level. Since rules are normally executed in an unordered manner, remember to use the [priority parameter](#execution-order) to make sure that your heat-assigning rules are executed first.  
 Channels also have heat levels and they work the same way as users'. You can find all the related conditions and actions in the sections below plus some handy [examples](#examples) at the bottom.  
+### Custom heat level
+(this feature is coming soon :tm:)  
+Assuming you've read the previous section before this (please do so!), you may be wondering if you're limited to only two heat levels, per-channel and per-user. What if you want separate heat levels for each different rule, for example?  
+This is where *custom* heat levels can help. They work exactly like channel and user heat levels, except for the fact that you can assign to them the name you want. A few [context variables](#context-variables) (specifically the IDs and rule name) are also available for extra flexibility.  
+Custom heat levels are extremely versatile. To demonstrate the variety of use cases they can used for we'll build a rule specific cooldown using them.
+```yaml
+rank: 2
+name: trigger-with-cooldown
+event: on-message
+if:
+  - message-matches-any: ["hello"]
+  - custom-heat-is: ["$rule_name", 0]
+do:
+  - add-custom-heatpoint: ["$rule_name", 5 minutes]
+  - send-in-channel: "hello $user_mention"
+```
+This rule can only be triggered every 5 minutes: as you can see in the actions a single custom heatpoint gets added, making the custom heat level "one" for five minutes. This will make the condition `custom-heat-is` "zero" false, not allowing the rule to be run until the heatpoint expires.  
 ### Periodic rules  
 Periodic rules are rules that can be set to run automatically every once in a while. Just like manual rules, they run against the entire server userbase: every user that satisfies its conditions will be affected by it. They can be particularly useful for certain needs, such as enforcing name conventions.  
 A simple example:
