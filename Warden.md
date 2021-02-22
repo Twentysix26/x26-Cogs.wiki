@@ -462,6 +462,12 @@ Sets the channel's [heat level](#heat-level) to 0
 Sets the specified [custom heat level](#custom-heat-level) to 0  
 **Accepts:** A string representing the [custom heat level](#custom-heat-level) name. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`  
+* `issue-command`  
+Will issue a bot command as if it was issued by the specified user. The specified user must be the rule's author. Issuing a command in a `message` context will make it issue in the same channel as the message's; in any other case the command will be issued in Defender's notification channel.  
+**Accepts:** A list with two elements: a number representing the ID of the rule's author and a string representing the command to issue. The command must not contain the prefix.  
+**Context:** `Any`  
+**Example:** issue-command: [2626262626, "ban $user_id User has been banned by Warden's rule $rule_name"]  
+**Context:** `Any`  
 
 ## Context variables
 For more informations see [context](#context)
