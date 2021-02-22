@@ -144,7 +144,6 @@ or
 You may want to first assign heatpoints and *then*, in a separate rule, check the heat level. Since rules are normally executed in an unordered manner, remember to use the [priority parameter](#execution-order) to make sure that your heat-assigning rules are executed first.  
 Channels also have heat levels and they work the same way as users'. You can find all the related conditions and actions in the sections below plus some handy [examples](#examples) at the bottom.  
 ### Custom heat level
-(this feature is coming soon :tm:)  
 Assuming you've read the previous section before this (please do so!), you may be wondering if you're limited to only two heat levels, per-channel and per-user. What if you want separate heat levels for each different rule, for example?  
 This is where *custom* heat levels can help. They work exactly like channel and user heat levels, except for the fact that you can assign to them the name you want. A few [context variables](#context-variables) (specifically the IDs and rule name) are also available for extra flexibility.  
 Custom heat levels are extremely versatile. To demonstrate the variety of use cases they can used for we'll build a rule specific cooldown using them.
