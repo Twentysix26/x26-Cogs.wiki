@@ -334,6 +334,14 @@ Is `true` if the channel has the specified [heat level](#heat-level)
 Is `true` if the channel exceeds the specified [heat level](#heat-level)  
 **Accepts:** A number between 0 and 100    
 **Context:** `message`  
+* `custom-heat-is`  
+Is `true` if the [custom heat](#custom-heat-level) has the specified level  
+**Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. *Some* context variables are allowed for the name.  
+**Context:** `Any`  
+* `custom-heat-more-than`  
+Is `true` if the [custom heat](#custom-heat-level) exceeds the specified level  
+**Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. *Some* context variables are allowed for the name.  
+**Context:** `Any`  
 
 ## Actions
 * `dm-user`  
@@ -432,6 +440,16 @@ Adds multiple heat points with the specified lifetime to the channel's [heat lev
 **Accepts:** A list containing two elements: the amount of heatpoints to assign (1-100) and a string representing the heat points' lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
 **Context:** `message`  
 **Example:** `add-channel-heatpoints: [10, 5 seconds]` `add-channel-heatpoints: [2, 1m]`  
+* `add-custom-heatpoint`  
+Adds a single heat point with the specified lifetime to the [custom heat level](#custom-heat-level)  
+**Accepts:** A list containing two elements: a string representing the custom heat level name and a string representing the heat point's lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Context:** `Any`  
+**Example:** `add-custom-heatpoint: ["filter-$user_id", "5 seconds"]`  
+* `add-custom-heatpoints`  
+Adds multiple heat points with the specified lifetime to the [custom heat level](#custom-heat-level)  
+**Accepts:** A list containing three elements: a string representing the custom heat level name, a number representing the amount of heat points to add and a string representing the heat points lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Context:** `Any`  
+**Example:** `add-user-heatpoints: ["$rule_name", 10, 5 seconds]`  
 * `empty-user-heat`  
 Sets the user's [heat level](#heat-level) to 0  
 **Accepts:** Nothing  
@@ -440,6 +458,10 @@ Sets the user's [heat level](#heat-level) to 0
 Sets the channel's [heat level](#heat-level) to 0  
 **Accepts:** Nothing  
 **Context:** `message`  
+* `empty-custom-heat`  
+Sets the [custom heat level](#custom-heat-level) to 0  
+**Accepts:** Nothing  
+**Context:** `Any`  
 
 ## Context variables
 For more informations see [context](#context)
