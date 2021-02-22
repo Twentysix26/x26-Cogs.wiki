@@ -467,7 +467,6 @@ Will issue a bot command as if it was issued by the specified user. The specifie
 **Accepts:** A list with two elements: a number representing the ID of the rule's author and a string representing the command to issue. The command must not contain the prefix.  
 **Context:** `Any`  
 **Example:** issue-command: [2626262626, "ban $user_id User has been banned by Warden's rule $rule_name"]  
-**Context:** `Any`  
 
 ## Context variables
 For more informations see [context](#context)
