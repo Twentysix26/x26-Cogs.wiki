@@ -336,11 +336,11 @@ Is `true` if the channel exceeds the specified [heat level](#heat-level)
 **Context:** `message`  
 * `custom-heat-is`  
 Is `true` if the [custom heat](#custom-heat-level) has the specified level  
-**Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. *Some* context variables are allowed for the name.  
+**Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`  
 * `custom-heat-more-than`  
 Is `true` if the [custom heat](#custom-heat-level) exceeds the specified level  
-**Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. *Some* context variables are allowed for the name.  
+**Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`  
 
 ## Actions
@@ -442,12 +442,12 @@ Adds multiple heat points with the specified lifetime to the channel's [heat lev
 **Example:** `add-channel-heatpoints: [10, 5 seconds]` `add-channel-heatpoints: [2, 1m]`  
 * `add-custom-heatpoint`  
 Adds a single heat point with the specified lifetime to the [custom heat level](#custom-heat-level)  
-**Accepts:** A list containing two elements: a string representing the custom heat level name and a string representing the heat point's lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Accepts:** A list containing two elements: a string representing the custom heat level name and a string representing the heat point's lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`  
 **Example:** `add-custom-heatpoint: ["filter-$user_id", "5 seconds"]`  
 * `add-custom-heatpoints`  
 Adds multiple heat points with the specified lifetime to the [custom heat level](#custom-heat-level)  
-**Accepts:** A list containing three elements: a string representing the custom heat level name, a number representing the amount of heat points to add and a string representing the heat points lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'  
+**Accepts:** A list containing three elements: a string representing the custom heat level name, a number representing the amount of heat points to add and a string representing the heat points lifetime. Some examples: '5 seconds', '2 minutes', '4 hours'. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`  
 **Example:** `add-user-heatpoints: ["$rule_name", 10, 5 seconds]`  
 * `empty-user-heat`  
@@ -459,14 +459,14 @@ Sets the channel's [heat level](#heat-level) to 0
 **Accepts:** Nothing  
 **Context:** `message`  
 * `empty-custom-heat`  
-Sets the [custom heat level](#custom-heat-level) to 0  
-**Accepts:** Nothing  
+Sets the specified [custom heat level](#custom-heat-level) to 0  
+**Accepts:** A string representing the [custom heat level](#custom-heat-level) name. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`  
 
 ## Context variables
 For more informations see [context](#context)
-* `$action_name`  
-The action's name  
+* `$rule_name`  
+The rule's name  
 * `$guild`  
 The guild's name  
 * `$guild_id`  
