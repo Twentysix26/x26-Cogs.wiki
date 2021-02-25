@@ -222,7 +222,7 @@ Note: URLs lacking a protocol (http/https) will not be detected.
 **Accepts:** A bool (true or false)    
 **Context:** `message`  
 * `message-contains-invite`  
-Will check if the message contains a standard Discord invite  
+Will check if the message contains a standard Discord invite. Invites that belong to the server are ignored.  
 **Accepts:** A bool (true or false)    
 **Context:** `message`  
 * `message-contains-media`  
