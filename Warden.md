@@ -466,6 +466,12 @@ Will issue a bot command as if it was issued by the specified user. The specifie
 **Accepts:** A list with two elements: a number representing the ID of the rule's author and a string representing the command to issue. The command must not contain the prefix. [Context variables](#context-variables) are supported.  
 **Context:** `Any`  
 **Example:** `issue-command: [2626262626, "ban $user_id User has been banned by Warden's rule $rule_name"]`  
+* `delete-last-message-sent-after`  
+Will delete the last message sent through a Warden action after the specified time. The time must be between 1 and 60 seconds.  
+**Accepts:** A string representing the time to wait before deleting the message  
+**Context:** `Any`  
+**Example:** `send-in-channel: I'm going to disappear in 5 seconds!`  
+             `delete-last-message-sent-after: 5 seconds`  
 
 ## Context variables
 For more informations see [context](#context)
