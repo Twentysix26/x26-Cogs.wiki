@@ -395,6 +395,7 @@ Will create a new mod-log case of the last expel action issued by the rule
 Will send a message in the same channel as the context's message  
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** `message`  
+**Example:** `send-in-channel: "Hello!"`  
 * `set-channel-slowmode`  
 Will set (or deactivate) slowmode of the channel in the context's message  
 **Accepts:** A string representing the slowmode time. Some examples: '5 seconds', '2 minutes', '4 hours'. '0 seconds' will deactivate slowmode.   
@@ -415,6 +416,7 @@ Will DM a user-defined ID.
 Will send a message to a user-defined channel.  
 **Accepts:** A list containing 2 elements: ID or name of the channel, content of the message. Supports context variables.  
 **Context:** Any  
+**Example:** `send-to-channel: ["general", "My message"]` `send-to-channel: [249915052130435074, "My message"]`  
 * `no-op`  
 Does nothing. Useful only for testing a rule's conditions with `[p]defender warden run`  
 **Accepts:** Nothing  
