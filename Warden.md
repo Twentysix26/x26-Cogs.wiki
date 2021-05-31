@@ -205,7 +205,7 @@ Keep in mind that a bot restart will reset the timer: the rule above, for exampl
 
 ## Conditions
 * `message-matches-any`  
-Is `true` if any of patters that you list are found in the message's content  
+Is `true` if any of the patterns that you list are found in the message's content  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
 **Context:** `message`  
 * `message-matches-regex`  
@@ -255,7 +255,7 @@ Is `true` if any of the IDs that you list match the user's ID
 **Context:** `user`  
 **Example:** `user-id-matches-any: [123456789, 2626262626]`  
 * `username-matches-any`  
-Is `true` if any of patters that you list are found in the user's username  
+Is `true` if any of the patterns that you list are found in the user's username  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
 **Context:** `user`  
 * `username-matches-regex`  
@@ -263,7 +263,7 @@ Is `true` if the regex returns a match against the user's username
 **Accepts:** A string representing a regular expression. Remember that `\` must be escaped: turn all `\` characters to `\\` when entering the rule.  
 **Context:** `user`  
 * `nickname-matches-any`  
-Is `true` if any of patters that you list are found in the user's nickname  
+Is `true` if any of the patterns that you list are found in the user's nickname  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
 **Context:** `user`  
 * `nickname-matches-regex`  
