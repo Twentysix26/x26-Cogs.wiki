@@ -375,6 +375,14 @@ Will kick the user from the server
 Will kick the user from the server and delete 1 days worth of messages  
 **Accepts:** Nothing  
 **Context:** `user`  
+* `punish-user`  
+Will assign to the user the "punish role" that has been set in Defender  
+**Accepts:** Nothing  
+**Context:** `user`  
+* `punish-user-with-message`  
+Will assign to the user the "punish role" and deliver the "punish message" that have been set in Defender (see `[p]dset general`)  
+**Accepts:** Nothing  
+**Context:** `message`  
 * `notify-staff`  
 Will send a message in the channel designated for notifications  
 **Accepts:** A string representing the message to send. Supports context variables.  
