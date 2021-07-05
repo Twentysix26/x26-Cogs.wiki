@@ -156,7 +156,7 @@ if:
   - custom-heat-is: ["$rule_name", 0]
 do:
   - add-custom-heatpoint: ["$rule_name", 5 minutes]
-  - send-in-channel: "hello $user_mention"
+  - send-message: [$channel_id, "hello $user_mention"]
 ```
 This rule can only be triggered every 5 minutes: as you can see in the actions a single custom heatpoint gets added, making the custom heat level "one" for five minutes. This will make the condition `custom-heat-is` "zero" false, not allowing the rule to be run until the heatpoint expires.  
 ### Periodic rules  
@@ -343,10 +343,10 @@ Is `true` if the [custom heat](#custom-heat-level) exceeds the specified level
 **Context:** `Any`  
 
 ## Actions
-* `dm-user`  
-Will DM the user in the context  
-**Accepts:** A string. Supports context variables.  
-**Context:** `user`  
+* `send-message`  
+Will send a message to the defined destination. The message may include an embed. Please refer to the [examples](#examples) to understand its use.  
+**Accepts:** A map with the destination, the message's content and the embed. Or a list with 2 elements, destination and message content  
+**Context:** `Any`  
 * `set-user-nickname`  
 Will change the nickname of a user  
 **Accepts:** A string representing the new nickname to set. Supports context variables.  
@@ -399,11 +399,6 @@ Will send a message with embed in the channel designated for notifications
 Will create a new mod-log case of the last expel action issued by the rule  
 **Accepts:** A string representing the reason of the expel action. Supports context variables.  
 **Context:** Any  
-* `send-in-channel`  
-Will send a message in the same channel as the context's message  
-**Accepts:** A string representing the message to send. Supports context variables.  
-**Context:** `message`  
-**Example:** `send-in-channel: "Hello!"`  
 * `set-channel-slowmode`  
 Will set (or deactivate) slowmode of the channel in the context's message  
 **Accepts:** A string representing the slowmode time. Some examples: '5 seconds', '2 minutes', '4 hours'. '0 seconds' will deactivate slowmode.   
@@ -416,15 +411,6 @@ Will toggle emergency mode
 Will send a message to Defender's monitor, `[p]defender monitor`  
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** Any  
-* `send-dm`  
-Will DM a user-defined ID.  
-**Accepts:** A list containing 2 elements: ID of the user, content of the message. Supports context variables.  
-**Context:** Any  
-* `send-to-channel`  
-Will send a message to a user-defined channel.  
-**Accepts:** A list containing 2 elements: ID or name of the channel, content of the message. Supports context variables.  
-**Context:** Any  
-**Example:** `send-to-channel: ["general", "My message"]` `send-to-channel: [249915052130435074, "My message"]`  
 * `no-op`  
 Does nothing. Useful only for testing a rule's conditions with `[p]defender warden run`  
 **Accepts:** Nothing  
@@ -480,13 +466,20 @@ Will issue a bot command as if it was issued by the specified user. The specifie
 Will delete the last message sent through a Warden action after the specified time. The time must be between 1 and 60 seconds.  
 **Accepts:** A string representing the time to wait before deleting the message  
 **Context:** `Any`  
-**Example:** `send-in-channel: I'm going to disappear in 5 seconds!`  
+**Example:** `send-message: [$channel_id, I'm going to disappear in 5 seconds!]`  
              `delete-last-message-sent-after: 5 seconds`  
+
+## Deprecated syntax
+The following syntax is deprecated: while there are currently no plans to remove old Warden syntax it is recommended that you switch to the recommended alternatives as soon as possible. It is not possible to create new rules with deprecated syntax.  
+
+`send-dm`, `dm-user`, `send-to-channel`, `send-in-channel` replaced by `send-message`  
 
 ## Context variables
 For more informations see [context](#context)
 * `$rule_name`  
 The rule's name  
+* `$notification_channel_id`  
+The notification channel ID for the server  
 * `$guild`  
 The guild's name  
 * `$guild_id`  
@@ -537,6 +530,43 @@ The channel category's id, if any
 The channel's [heat level](#heat-level)  
 
 ## Examples
+The following rule is about `send-message`. This action can be used to send messages, which may include an embed, to a variety of destinations. It supports context variables both for the destination and the message / embed.  
+In this example you will notice that this action supports two formats: simple (a YAML list `[ ]`) and more complex (a YAML map `{ }`).  
+Note that when using the more complex format whitespace can be finicky: it is recommended that you use a [YAML validator](https://codebeautify.org/yaml-validator) to preserve your sanity.
+
+```yaml
+rank: 1
+name: message-test
+event: on-message
+if:
+  - message-matches-any: [test send]
+do:
+  - send-message: [$channel_id, hello] # Sends a message to the channel in the context
+  - send-message: [$user_id, hello] # Sends a message to the user who triggered the rule
+  - send-message: [133917673317401111, hello] # Sends a message to the specified id (channel or user)
+  - send-message: [general, hello] # Sends a message to the specified channel (channel name)
+  - send-message: {id: $channel_id, title: "My embed", description: "A simple embed"} # Sends a simple embed in the context's channel
+  # The following one sends a (very complex) embed and it's done just to show the syntax
+  # Not that NOT all fields are mandatory: you can simply just use the fields you need
+  - send-message:
+      id: $channel_id
+      content: message content # content of the message
+      author_name: $user
+      author_url: $user_avatar_url
+      author_icon_url: $user_avatar_url
+      title: Have you ever wondered what happens if you use all the embed options?
+      description: "Has science gone too far?" # description of the embed
+      footer_text: "Made with Warden"
+      footer_icon_url: $user_avatar_url
+      image: $user_avatar_url
+      add_timestamp: true # Add the current date / time to the embed
+      thumbnail: $user_avatar_url
+      url: $user_avatar_url
+      color: 0x59FF00 # Use a HTML color picker for this, with due adjustments: #59FF00 -> 0x59FF00
+      fields: [{name: Some, value: might}, {name: think, value: so}] # These are the embed fields, you can add more than 2... Or fewer.
+```
+
+
 This rule renames users who are attempting to hoist. Hoisting means prepending an exclamation mark to the username with the purpose of showing up at the top of the user list. This rule can also be manually run against every server member (`[p]def warden run`). Trusted users, staff and users who already have a nickname are ignored.
 ```yaml
 rank: 2
@@ -558,7 +588,7 @@ if:
   - message-has-attachment: true
 do:
   - delete-user-message:
-  - send-in-channel: "$user_mention Sorry, you are not allowed to send attachments."
+  - send-message: [$channel_id, "$user_mention Sorry, you are not allowed to send attachments."]
   - notify-staff-with-embed: ["Attachment removed", "New user $user_mention attempted to send an attachment in $channel_mention\nMessage content, if any: $message\n[Click to jump]($message_link)"]
 ```
 This rule bans any user (except trusted users and staff) who mentions at least 15 different people.
@@ -582,7 +612,7 @@ if:
   - message-matches-any: ["*b?d w?rd*"]
 do:
   - delete-user-message:
-  - send-in-channel: "No bad word here!"
+  - send-message: [$channel_id, "No bad word here!"]
   - add-user-heatpoint: 1h
 ```
 
