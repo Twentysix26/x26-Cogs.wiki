@@ -547,7 +547,7 @@ do:
   - send-message: [general, hello] # Sends a message to the specified channel (channel name)
   - send-message: {id: $channel_id, title: "My embed", description: "A simple embed"} # Sends a simple embed in the context's channel
   # The following one sends a (very complex) embed and it's done just to show the syntax
-  # Not that NOT all fields are mandatory: you can simply just use the fields you need
+  # Note that NOT all fields are mandatory: just use the fields you need
   - send-message:
       id: $channel_id
       content: message content # content of the message
