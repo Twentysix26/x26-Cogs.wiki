@@ -563,7 +563,7 @@ do:
       thumbnail: $user_avatar_url
       url: $user_avatar_url
       color: 0x59FF00 # Use a HTML color picker for this, with due adjustments: #59FF00 -> 0x59FF00
-      fields: [{name: Some, value: might}, {name: think, value: so}] # These are the embed fields, you can add more than 2... Or fewer.
+      fields: [{name: Some, value: might}, {name: think, value: so, inline: false}] # These are the embed fields, you can add more than 2... Or fewer.
 ```
 
 
