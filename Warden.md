@@ -525,6 +525,70 @@ Splits a variable into parts, using separator as the delimiter, and assigns the 
     split_into: [fruit1, fruit2, fruit3]
     max_split: 1 # (optional)
 ```
+* `var-slice`  
+Slices a variable according to the indices (the position of the characters) that are being passed. If a variable name is passed with slice_into the original variable will be left untouched. The optional parameter step, found in Python's string slicing, can also be passed. Remember than indices start from 0, not 1.
+```yaml
+- var-assign: [my_var, "abcdefgh"]
+- var-slice: [my_var, 0, 2, sliced]
+- compare: ["$sliced", "==", "ab"] # True!
+
+- var-slice: [my_var, 0, 4]
+- compare: ["$my_var", "==", "abcd"] # True!
+
+- var-assign: [my_var, "abcdefgh"]
+# Long form
+- var-slice:
+    var_name: my_var
+    index: 0
+    end_index: 99
+    slice_into: sliced
+    step: 2
+- compare: ["$sliced", "==", "aceg"] # True!
+```
+* `var-replace`  
+Modifies a variable with all the occurrences of strings replaced by substring. Strings can be a single value or a list of values.
+```yaml
+- var-assign: [my_var, "I like apples a lot"]
+- var-replace: [my_var, a, 4]
+- compare: ["$sliced", "==", "I like 4pples 4 lot"] # True!
+
+- var-assign: [my_var, "I like apples a lot"]
+- var-replace: [my_var, [a, p], x]
+- compare: ["$sliced", "==", "I like axxles x lot"] # True!
+
+# Long form
+- var-replace:
+    var_name: my_var
+    strings: a # Can also be a list, as shown above
+    substring: b
+```
+* `var-transform`  
+Modifies a variable depending on the "operation" that it's being requested. Supported operations are capitalize, lowercase, uppercase, title.
+```yaml
+- var-assign: [my_var, "I like apples A LOT"]
+- var-transform: [my_var, lowercase]
+- compare: ["$my_var", "==", "i like apples a lot"] # True!
+
+- var-transform: [my_var, uppercase]
+- compare: ["$my_var", "==", "I LIKE APPLES A LOT"] # True!
+
+- var-assign: [my_var, "I like apples a lot"]
+- var-transform: [my_var, title] # Capitalizes the first letter of each word
+- compare: ["$my_var", "==", "I Like Apples A Lot"] # True!
+
+- var-assign: [my_var, "two words"]
+- var-transform: [my_var, capitalize] # Only capitalizes the first letter
+- compare: ["$my_var", "==", "Two words"] # True! 
+
+- var-assign: [my_var, "I like apples a lot"]
+- var-replace: [my_var, [a, p], x]
+- compare: ["$sliced", "==", "I like axxles x lot"] # True!
+
+# Long form
+- var-transform:
+    var_name: my_var
+    operation: uppercase
+```
 
 ## Deprecated syntax
 The following syntax is deprecated: while there are currently no plans to remove old Warden syntax it is recommended that you switch to the recommended alternatives as soon as possible. It is not possible to create new rules with deprecated syntax.  
