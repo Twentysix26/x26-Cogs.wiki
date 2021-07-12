@@ -554,7 +554,7 @@ Modifies a variable with all the occurrences of strings replaced by substring. S
 
 - var-assign: [my_var, "I like apples a lot"]
 - var-replace: [my_var, [a, p], x]
-- compare: ["$sliced", "==", "I like axxles x lot"] # True!
+- compare: ["$sliced", "==", "I like xxxles x lot"] # True!
 
 # Long form
 - var-replace:
