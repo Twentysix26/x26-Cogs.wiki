@@ -506,11 +506,12 @@ Splits a variable into parts, using separator as the delimiter, and assigns the 
 # fruit1 will contain "apple", fruit2 "pear", etc. Splits are done left to right.
 - var-split: [fruit, " ", [fruit1, fruit2, fruit3, fruit4]]
 
-# As before fruit1 will contain "apple", fruit2 "pear" but the remaining ones are ignored
+# As before fruit1 will contain "apple", fruit2 "pear" but the remaining parts will be lost
 - var-split: [fruit, " ", [fruit1, fruit2]]
 
 # A max_split of 1 is specified, fruit1 will still be "apple", but fruit2 will be "pear banana tomato"
 - var-split: [fruit, " ", [fruit1, fruit2], 1]
+- compare: ["$fruit2", "==", "pear banana tomato"] # True!
 
 # Same as before, but fruit3 will be an empty string: only one split has been done, and there's nothing left to assign to fruit3.
 - var-split: [fruit, " ", [fruit1, fruit2, fruit3], 2]
