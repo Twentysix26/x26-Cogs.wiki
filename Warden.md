@@ -468,6 +468,62 @@ Will delete the last message sent through a Warden action after the specified ti
 **Context:** `Any`  
 **Example:** `send-message: [$channel_id, I'm going to disappear in 5 seconds!]`  
              `delete-last-message-sent-after: 5 seconds`  
+### Variables related actions (work in progress)
+This is a work in progress and cannot be found in the stable version of Defender yet.
+* `assign`  
+Assigns a value to a variable.  
+```yaml
+- var-assign: [my_var, 123]
+- var-assign:
+    var_name: my_var
+    value: 123
+    evaluate: false # (optional, if true any context variable contained in value will be evaluated)
+# The variable my_var will be equal to 123
+```
+* `assign-random`  
+Assigns a random value to a variable, picking one from a list of choices. Supports weighted choices  
+```yaml
+# A simple, non-weighted choice
+- var-assign-random: [my_var, [apple, banana, pear]]
+- var-assign:
+    var_name: my_var
+    choices: [apple, banana, pear]
+    evaluate: false # (optional, if true any context variable contained in value will be evaluated)
+# A weighted choice
+- var-assign:
+    var_name: my_var
+    choices:
+       apple: 10
+       banana: 1
+       pear: 2
+    evaluate: false # (optional, if true any context variable contained in value will be evaluated)
+```
+* `var-split`  
+Splits a variable into parts, using separator as the delimiter, and assigns the parts to different variables. If there are more parts than provided variables, the remaining parts will be discarded. If there are fewer parts than provided variables, an empty string will be assigned to the remaining variables. Maximum splits can be specified, by default there is no limit. 
+```yaml
+- var-assign: [fruit, "apple pear banana tomato"]
+
+# fruit1 will contain "apple", fruit2 "pear", etc. Splits are done left to right.
+- var-split: [fruit, " ", [fruit1, fruit2, fruit3, fruit4]]
+
+# As before fruit1 will contain "apple", fruit2 "pear" but the remaining ones are ignored
+- var-split: [fruit, " ", [fruit1, fruit2]]
+
+# A max_split of 1 is specified, fruit1 will still be "apple", but fruit2 will be "pear banana tomato"
+- var-split: [fruit, " ", [fruit1, fruit2], 1]
+
+# Same as before, but fruit3 will be an empty string: only one split has been done, and there's nothing left to assign to fruit3.
+- var-split: [fruit, " ", [fruit1, fruit2, fruit3], 2]
+- compare: ["$fruit1", "==", "apple"] # True!
+- compare: ["$fruit3", "==", ""] # True!
+
+# Long form:
+- var-split:
+    var_name: fruit
+    separator: " "
+    split_into: [fruit1, fruit2, fruit3]
+    max_split: 1 # (optional)
+```
 
 ## Deprecated syntax
 The following syntax is deprecated: while there are currently no plans to remove old Warden syntax it is recommended that you switch to the recommended alternatives as soon as possible. It is not possible to create new rules with deprecated syntax.  
