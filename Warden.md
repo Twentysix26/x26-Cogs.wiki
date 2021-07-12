@@ -580,10 +580,6 @@ Modifies a variable depending on the "operation" that it's being requested. Supp
 - var-transform: [my_var, capitalize] # Only capitalizes the first letter
 - compare: ["$my_var", "==", "Two words"] # True! 
 
-- var-assign: [my_var, "I like apples a lot"]
-- var-replace: [my_var, [a, p], x]
-- compare: ["$sliced", "==", "I like axxles x lot"] # True!
-
 # Long form
 - var-transform:
     var_name: my_var
