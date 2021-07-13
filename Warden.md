@@ -438,17 +438,17 @@ Gets an attribute from an arbitrary user and assigns it to a variable. Many of t
 **Context:** Any  
 **Example:**  
 ```yaml
-- get-info: [$user_id, {joined_at: joined, created_at: created}]
+- get-info: [$user_id, {joined: joined_at, created: created_at}]
 - send-message: [$channel_id, "Your join date is $joined. Your account creation date is $created."]
 
 # Long form
 - get-info:
     id: 123456789
     mapping:
-       joined_at: joined
-       created_at: created
-       is_staff: staff
-       is_helper: helper
+       joined: joined_at
+       created: created_at
+       staff: is_staff
+       helper: is_helper
 ```
 * `no-op`  
 Does nothing. Useful only for testing a rule's conditions with `[p]defender warden run`  
