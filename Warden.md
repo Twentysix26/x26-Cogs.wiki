@@ -569,7 +569,7 @@ Splits a variable into parts, using separator as the delimiter, and assigns the 
 - compare: ["$fruit2", "==", "pear banana tomato"] # True!
 
 # Same as before, but fruit3 will be an empty string: only one split has been done, and there's nothing left to assign to fruit3.
-- var-split: [fruit, " ", [fruit1, fruit2, fruit3], 2]
+- var-split: [fruit, " ", [fruit1, fruit2, fruit3], 1]
 - compare: ["$fruit1", "==", "apple"] # True!
 - compare: ["$fruit3", "==", ""] # True!
 
