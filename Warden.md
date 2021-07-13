@@ -370,7 +370,7 @@ _Supported operators:_ `==`, `!=`, `contains`, `contains-pattern`, `>=`, `<=`, `
 **Example:**  
 ```yaml
 - compare: [abc, "==", abc] # True
-- compare: [2 "<", 1] # False
+- compare: [2, "<", 1] # False
 
 - var-assign: [value1, "I like bots"]
 - var-assign: [value2, "bots"]
