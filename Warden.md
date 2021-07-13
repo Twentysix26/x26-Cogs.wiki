@@ -175,7 +175,23 @@ do:
   - set-user-nickname: "no hoisting"
 ```
 This rule will run every 15 minutes (as defined by the mandatory `run-every` parameter) and will rename every user that has a name starting with an exclamation mark.  
-Keep in mind that a bot restart will reset the timer: the rule above, for example, will only run 15 minutes after the bot first starts.
+Keep in mind that a bot restart will reset the timer: the rule above, for example, will only run 15 minutes after the bot first starts.  
+### Conditional actions  
+**This feature is not yet present in the stable version of Defender**  
+Sometimes you may want to carry on different actions according to certain conditions: this is doable by using conditions (or condition blocks) inside the `do` block. Each condition, or condition block, will equal to `true` or `false` and you can control the flow of the rule with `if-true` and `if-false`.
+```yaml
+rank: 1
+name: ping-pong
+event: [on-message]
+if:
+  - message-matches-any: ["ping", "pong"]
+do:
+  - compare: ["$message", "contains-pattern", "ping"]
+  - if-true:
+      - send-message: [$channel_id, "pong"]
+  - if-false:
+     - send-message: [$channel_id, "ping"]
+```
 
 ## Events
 * `on-message`  
