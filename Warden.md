@@ -434,7 +434,7 @@ Will send a message to Defender's monitor, `[p]defender monitor`
 * `get-info`  
 **This is not yet available in the stable version of Defender**  
 Gets an attribute from an arbitrary user and assigns it to a variable. Many of the [standard discord.py Member attributes](https://discordpy.readthedocs.io/en/latest/api.html#discord.Member) are supported. Additionally, the attributes `is_staff`, `is_helper` are available, which may return `true` or `false`. If the user cannot be found an error will be raised.   
-**Accepts:** The ID of a user (context variables are supported) and a map with the attribute to fetch as the key and the target variable as the value.  
+**Accepts:** The ID of a user (context variables are supported) and a map with the attribute to fetch as the value and the target variable as the key.  
 **Context:** Any  
 **Example:**  
 ```yaml
