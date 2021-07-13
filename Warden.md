@@ -431,6 +431,25 @@ Will toggle emergency mode
 Will send a message to Defender's monitor, `[p]defender monitor`  
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** Any  
+* `get-info`  
+**This is not yet available in the stable version of Defender**  
+Gets an attribute from an arbitrary user and assigns it to a variable. Many of the [standard discord.py Member attributes](https://discordpy.readthedocs.io/en/latest/api.html#discord.Member) are supported. Additionally, the attributes `is_staff`, `is_helper` are available, which may return `true` or `false`. If the user cannot be found an error will be raised.   
+**Accepts:** The ID of a user (context variables are supported) and a map with the attribute to fetch as the key and the target variable as the value.  
+**Context:** Any  
+**Example:**  
+```yaml
+- get-info: [$user_id, {joined_at: joined, created_at: created}]
+- send-message: [$channel_id, "Your join date is $joined. Your account creation date is $created."]
+
+# Long form
+- get-info:
+    id: 123456789
+    mapping:
+       joined_at: joined
+       created_at: created
+       is_staff: staff
+       is_helper: helper
+```
 * `no-op`  
 Does nothing. Useful only for testing a rule's conditions with `[p]defender warden run`  
 **Accepts:** Nothing  
