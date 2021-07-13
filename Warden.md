@@ -334,7 +334,7 @@ Will check if the user is a staff member
 **Accepts:** A bool (true or false)    
 **Context:** `user`  
 * `is-helper`  
-**This is not yet present in the stable version of Defender**  
+**This feature is not yet present in the stable version of Defender**  
 Will check if the user is a Defender helper  
 **Accepts:** A bool (true or false)    
 **Context:** `user`  
@@ -363,7 +363,7 @@ Is `true` if the [custom heat](#custom-heat-level) exceeds the specified level
 **Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`
 * `compare`  
-**This is not yet present in the stable version of Defender**  
+**This feature is not yet present in the stable version of Defender**  
 Compares two values. Supports a variety of operators, textual and numeric. The comparison is case sensitive. This is most useful when used in conjunction with context variables. Using numeric operators with non-numeric values will raise an error.  
 _Supported operators:_ `==`, `!=`, `contains`, `contains-pattern`, `>=`, `<=`, `<`, `>`  
 `contains-pattern` supports a pattern, just like the condition `message-matches-any` and it's case insensitive.  
@@ -448,7 +448,7 @@ Will send a message to Defender's monitor, `[p]defender monitor`
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** Any  
 * `get-info`  
-**This is not yet available in the stable version of Defender**  
+**This feature is not yet present in the stable version of Defender**  
 Gets an attribute from an arbitrary user and assigns it to a variable. Many of the [standard discord.py Member attributes](https://discordpy.readthedocs.io/en/latest/api.html#discord.Member) are supported. Additionally, the attributes `is_staff`, `is_helper` are available, which may return `true` or `false`. If the user cannot be found an error will be raised.   
 **Accepts:** The ID of a user (context variables are supported) and a map with the attribute to fetch as the value and the target variable as the key.  
 **Context:** Any  
@@ -523,8 +523,8 @@ Will delete the last message sent through a Warden action after the specified ti
 **Context:** `Any`  
 **Example:** `send-message: [$channel_id, I'm going to disappear in 5 seconds!]`  
              `delete-last-message-sent-after: 5 seconds`  
-### Variables related actions (work in progress)
-This is a work in progress and cannot be found in the stable version of Defender yet.
+### Variables related actions  
+**This feature is not yet present in the stable version of Defender**  
 * `var-assign`  
 Assigns a value to a variable.  
 ```yaml
