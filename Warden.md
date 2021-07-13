@@ -340,6 +340,21 @@ Is `true` if the [custom heat](#custom-heat-level) has the specified level
 * `custom-heat-more-than`  
 Is `true` if the [custom heat](#custom-heat-level) exceeds the specified level  
 **Accepts:** A list with two elements: the custom heat level name and a number between 0 and 100. Rule name and IDs [context variables](#context-variables) are available for the name.  
+**Context:** `Any`
+* `compare`  
+**This is not yet present in the stable version of Defender**  
+Compares two values. Supports a variety of operators, textual and numeric. The comparison is case sensitive. This is most useful when used in conjunction with context variables. Using numeric operators with non-numeric values will raise an error.  
+_Supported operators:_ `==`, `!=`, `contains`, `contains-pattern`, `>=`, `<=`, `<`, `>`  
+`contains-pattern` supports a pattern, just like the condition `message-matches-any` and it's case insensitive.  
+**Example:**  
+```yaml
+- compare: [abc, "==", abc] # True
+- compare: [2 "<", 1] # False
+
+- var-assign: [value1, "I like bots"]
+- var-assign: [value2, "bots"]
+- compare: [$value2, "contains", $value1] # True. Notice the $ symbol which denotes the use of context variables.
+```
 **Context:** `Any`  
 
 ## Actions
@@ -470,7 +485,7 @@ Will delete the last message sent through a Warden action after the specified ti
              `delete-last-message-sent-after: 5 seconds`  
 ### Variables related actions (work in progress)
 This is a work in progress and cannot be found in the stable version of Defender yet.
-* `assign`  
+* `var-assign`  
 Assigns a value to a variable.  
 ```yaml
 - var-assign: [my_var, 123]
@@ -480,7 +495,7 @@ Assigns a value to a variable.
     evaluate: false # (optional, if true any context variable contained in value will be evaluated)
 # The variable my_var will be equal to 123
 ```
-* `assign-random`  
+* `var-assign-random`  
 Assigns a random value to a variable, picking one from a list of choices. Supports weighted choices  
 ```yaml
 # A simple, non-weighted choice
