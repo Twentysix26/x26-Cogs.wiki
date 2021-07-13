@@ -317,6 +317,11 @@ Is `true` if the user belongs to any of these roles in the list
 Will check if the user is a staff member  
 **Accepts:** A bool (true or false)    
 **Context:** `user`  
+* `is-helper`  
+**This is not yet present in the stable version of Defender**  
+Will check if the user is a Defender helper  
+**Accepts:** A bool (true or false)    
+**Context:** `user`  
 * `user-heat-is`  
 Is `true` if the user has the specified [heat level](#heat-level)  
 **Accepts:** A number between 0 and 100    
