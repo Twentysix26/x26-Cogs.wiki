@@ -180,6 +180,7 @@ Keep in mind that a bot restart will reset the timer: the rule above, for exampl
 **This feature is not yet present in the stable version of Defender**  
 Sometimes you may want to carry on different actions according to certain conditions: this is doable by using conditions (or condition blocks) inside the `do` block. Each condition, or condition block, will equal to `true` or `false` and you can control the flow of the rule with `if-true` and `if-false`.
 ```yaml
+# Replies with pong when the user says ping, and viceversa
 rank: 1
 name: ping-pong
 event: [on-message]
@@ -191,6 +192,20 @@ do:
       - send-message: [$channel_id, "pong"]
   - if-false:
      - send-message: [$channel_id, "ping"]
+```
+
+```yaml
+rank: 3
+name: filter
+event: on-message
+if:
+  - message-matches-any: ["*bad*", "*words*"]
+do:
+  - add-custom-heatpoint: ["filter-$user_id", 5 minutes]
+  - custom-heat-more-than: ["filter-$user_id", 4] # check if the user triggered this rule 5 or more times
+  - if-true: # if they did, ban them
+      - ban-user-and-delete: 0
+  - delete-message: # and proceed to delete the message in any case, ban or not
 ```
 
 ## Events
