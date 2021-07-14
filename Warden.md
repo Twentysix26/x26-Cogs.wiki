@@ -491,6 +491,7 @@ Does nothing. Useful only for testing a rule's conditions with `[p]defender ward
 **Accepts:** Nothing  
 **Context:** Any  
 * `exit`  
+**This feature is not yet present in the stable version of Defender**  
 Interrupts the rule's processing, not carrying on any further action. This is useful when used in conjunction with conditional actions.  
 **Accepts:** Nothing  
 **Context:** Any  
