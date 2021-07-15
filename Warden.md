@@ -474,11 +474,11 @@ If the user cannot be found an error will be raised.
 **Context:** Any  
 **Example:**  
 ```yaml
-- get-info: [$user_id, {joined: joined_at, created: created_at}]
+- get-user-info: [$user_id, {joined: joined_at, created: created_at}]
 - send-message: [$channel_id, "Your join date is $joined. Your account creation date is $created."]
 
 # Long form
-- get-info:
+- get-user-info:
     id: 123456789
     mapping:
        joined: joined_at
