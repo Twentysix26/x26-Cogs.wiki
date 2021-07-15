@@ -468,6 +468,7 @@ Gets an attribute from an arbitrary user and assigns it to a variable. Many of t
 Additionally, the attributes  
 `is_staff` - `is_helper` with return value `true` or `false`  
 `rank` which returns the rank's number  
+`message_count` which returns the number of messages recorded by Defender  
 are available.  
 If the user cannot be found an error will be raised.   
 **Accepts:** The ID of a user (context variables are supported) and a map with the attribute to fetch as the value and the target variable as the key.  
