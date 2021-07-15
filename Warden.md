@@ -395,7 +395,7 @@ _Supported operators:_ `==`, `!=`, `contains`, `contains-pattern`, `>=`, `<=`, `
 
 ## Actions
 * `send-message`  
-Will send a message to the defined destination. The message may include an embed. Please refer to the [examples](#examples) to understand its use.  
+Will send a message to the defined destination. Message editing is also supported. The message may include an embed. Please refer to the [examples](#examples) to understand its use.  
 **Accepts:** A map with the destination, the message's content and the embed. Or a list with 2 elements, destination and message content  
 **Context:** `Any`  
 * `set-user-nickname`  
@@ -727,7 +727,7 @@ The channel category's id, if any
 The channel's [heat level](#heat-level)  
 
 ## Examples
-The following rule is about `send-message`. This action can be used to send messages, which may include an embed, to a variety of destinations. It supports context variables both for the destination and the message / embed.  
+The following rule is about `send-message`. This action can be used to send messages, which may include an embed, to a variety of destinations. It supports context variables for the destination (edit_message_id too) and the message content / embed.  
 In this example you will notice that this action supports two formats: simple (a YAML list `[ ]`) and more complex (a YAML map `{ }`).  
 Note that when using the more complex format whitespace can be finicky: it is recommended that you use a [YAML validator](https://codebeautify.org/yaml-validator) to preserve your sanity.
 
@@ -761,6 +761,7 @@ do:
       url: $user_avatar_url
       color: 0x59FF00 # Use a HTML color picker for this, with due adjustments: #59FF00 -> 0x59FF00
       fields: [{name: Some, value: might}, {name: think, value: so, inline: false}] # These are the embed fields, you can add more than 2... Or fewer.
+      # edit_message_id: 123456 # You can also edit a message by passing a valid message ID here. Empty values will be ignored.
 ```
 
 
