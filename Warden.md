@@ -644,7 +644,7 @@ Modifies a variable with all the occurrences of strings replaced by substring. S
     substring: b
 ```
 * `var-transform`  
-Modifies a variable depending on the "operation" that it's being requested. Supported operations are capitalize, lowercase, uppercase, title.
+Modifies a variable depending on the "operation" that it's being requested. Supported operations are capitalize, lowercase, reverse, uppercase, title.
 ```yaml
 - var-assign: [my_var, "I like apples A LOT"]
 - var-transform: [my_var, lowercase]
