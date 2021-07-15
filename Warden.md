@@ -462,7 +462,7 @@ Will toggle emergency mode
 Will send a message to Defender's monitor, `[p]defender monitor`  
 **Accepts:** A string representing the message to send. Supports context variables.  
 **Context:** Any  
-* `get-info`  
+* `get-user-info`  
 **This feature is not yet present in the stable version of Defender**  
 Gets an attribute from an arbitrary user and assigns it to a variable. Many of the [standard discord.py Member attributes](https://discordpy.readthedocs.io/en/latest/api.html#discord.Member) are supported.  
 Additionally, the attributes  
