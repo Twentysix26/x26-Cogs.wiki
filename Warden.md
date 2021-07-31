@@ -560,12 +560,12 @@ Assigns a random value to a variable, picking one from a list of choices. Suppor
 ```yaml
 # A simple, non-weighted choice
 - var-assign-random: [my_var, [apple, banana, pear]]
-- var-assign:
+- var-assign-random:
     var_name: my_var
     choices: [apple, banana, pear]
     evaluate: false # (optional, if true any context variable contained in value will be evaluated)
 # A weighted choice
-- var-assign:
+- var-assign-random:
     var_name: my_var
     choices:
        apple: 10
