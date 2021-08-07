@@ -75,7 +75,7 @@ if:
      - message-matches-any: ["*spider*"]
      - nickname-matches-any: ["*spider*"]
   - if-not:
-     - user-joined-less-than: 2
+     - user-joined-less-than: 2 hours
      - is-staff: true
 do:
   - ban-user-and-delete: 1
@@ -301,13 +301,15 @@ Is `true` if the regex returns a match against the user's nickname
 **Accepts:** A string representing a regular expression. Remember that `\` must be escaped: turn all `\` characters to `\\` when entering the rule.  
 **Context:** `user`  
 * `user-created-less-than`  
-Is `true` if the user's account was created less than X hours ago  
-**Accepts:** A number, representing the amount of hours to be checked  
+Is `true` if the user's account has been created less than <defined time> ago.  
+**Accepts:** A timedelta. Or a number, representing the amount of hours to be checked  
 **Context:** `user`  
+**Example:** `user-created-less-than: 2 hours`  
 * `user-joined-less-than`  
-Is `true` if the user's has joined the server less than X hours ago  
-**Accepts:** A number, representing the amount of hours to be checked  
+Is `true` if the user has joined the server less than <defined time> ago.  
+**Accepts:** A timedelta. Or a number, representing the amount of hours to be checked  
 **Context:** `user`  
+**Example:** `user-joined-less-than: 2 hours`  
 * `user-has-default-avatar`  
 Will check if the user has a default Discord avatar  
 **Accepts:** A bool (true or false)  
