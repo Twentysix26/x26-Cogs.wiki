@@ -300,6 +300,10 @@ Is `true` if any of the patterns that you list are found in the user's nickname
 Is `true` if the regex returns a match against the user's nickname  
 **Accepts:** A string representing a regular expression. Remember that `\` must be escaped: turn all `\` characters to `\\` when entering the rule.  
 **Context:** `user`  
+* `user-activity-matches-any`  
+Is `true` if any of the patterns that you list are found in any of the user's activities  
+**Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
+**Context:** `user`  
 * `user-created-less-than`  
 Is `true` if the user's account has been created less than <defined time> ago.  
 **Accepts:** A timedelta. Or a number, representing the amount of hours to be checked  
