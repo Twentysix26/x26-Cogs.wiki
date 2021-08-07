@@ -392,7 +392,7 @@ _Supported operators:_ `==`, `!=`, `contains`, `contains-pattern`, `>=`, `<=`, `
 
 ## Actions
 * `send-message`  
-Will send a message to the defined destination. Message editing is also supported. The message may include an embed. Please refer to the [examples](#examples) to understand its use.  
+Will send a message to the defined destination. Message editing is also supported. The message may include an embed. Please refer to the [examples](#sending-a-message) to understand its use.  
 **Accepts:** A map with the destination, the message's content and the embed. Or a list with 2 elements, destination and message content  
 **Context:** `Any`  
 * `set-user-nickname`  
@@ -432,16 +432,8 @@ Will assign to the user the "punish role" and deliver the "punish message" that 
 **Accepts:** Nothing  
 **Context:** `message`  
 * `notify-staff`  
-Will send a message in the channel designated for notifications  
-**Accepts:** A string representing the message to send. Supports context variables.  
-**Context:** Any  
-* `notify-staff-and-ping`  
-Will send a message in the channel designated for notifications along with a staff role ping  
-**Accepts:** A string representing the message to send. Supports context variables.  
-**Context:** Any  
-* `notify-staff-with-embed`  
-Will send a message with embed in the channel designated for notifications  
-**Accepts:** A list containing 2 elements: title of the embed, content of the embed. Supports context variables.    
+Will send a message to staff's notification channel. The message may include an embed. Please refer to the [examples](#notifying-the-staff) to understand its use.    
+**Accepts:** A string representing the message to send. Or a map that describes the embed and all the behaviors of the notification.  
 **Context:** Any  
 * `send-mod-log`  
 Will create a new mod-log case of the last expel action issued by the rule  
@@ -665,6 +657,7 @@ Modifies a variable depending on the "operation" that it's being requested. Supp
 The following syntax is deprecated: while there are currently no plans to remove old Warden syntax it is recommended that you switch to the recommended alternatives as soon as possible. It is not possible to create new rules with deprecated syntax.  
 
 `send-dm`, `dm-user`, `send-to-channel`, `send-in-channel` replaced by `send-message`  
+`notify-staff-and-ping`, `notify-staff-with-embed` replaced by `notify-staff`  
 
 ## Context variables
 For more informations see [context](#context)
@@ -722,6 +715,7 @@ The channel category's id, if any
 The channel's [heat level](#heat-level)  
 
 ## Examples
+### Sending a message
 The following rule is about `send-message`. This action can be used to send messages, which may include an embed, to a variety of destinations. It supports context variables for the destination (edit_message_id too) and the message content / embed.  
 In this example you will notice that this action supports two formats: simple (a YAML list `[ ]`) and more complex (a YAML map `{ }`).  
 Note that when using the more complex format whitespace can be finicky: it is recommended that you use a [YAML validator](https://codebeautify.org/yaml-validator) to preserve your sanity.
@@ -758,7 +752,51 @@ do:
       fields: [{name: Some, value: might}, {name: think, value: so, inline: false}] # These are the embed fields, you can add more than 2... Or fewer.
       # edit_message_id: 123456 # You can also edit a message by passing a valid message ID here. Empty values will be ignored.
 ```
+### Notifying the staff
+This rule shows how to use `notify-staff` and its many parameters  
+```yaml
+rank: 1
+name: notify-test
+event: on-message
+if:
+  - message-matches-any: [test notify]
+do:
+  - notify-staff: "hello" # A basic, text-only, message in the staff channel
 
+# An elaborate staff notification. It will send an embed containing the title + description, 
+# a handy link to instantly jump to the message, support for quick reactions
+# and additional fields with information about the user / the channel 
+  - notify-staff:
+      title: "Warning!"
+      content: "A user is spamming"
+      jump_to_ctx_message: true
+      qa_target: $user_id # Quick action target
+      qa_reason: "Spamming messages" # Quick action reason, optional
+      no_repeat_for: 30 seconds # Ensures that this notif. won't be sent again in the next 30 secs
+      no_repeat_key: $rule_name-1 # An unique key that identifies this notif., make sure to set this too
+
+# A notification that uses all the parameters for showing purposes. Only use the parameters you need
+  - notify-staff:
+      content: "A user is spamming"
+      title: "Warning!"
+      fields:
+        - {name: "Field1", value: "Foo", inline: true}
+        - {name: "Field2", value: "Bar", inline: true}
+      add_ctx_fields: true
+      thumbnail: $user_avatar_url
+      footer_text: "my footer text"
+      ping: true # Pings the staff role
+      jump_to:
+        channel_id: "$channel_id"
+        message_id: "$message_id"
+      # jump_to_ctx_message: true # This cannot be done if jump_to is used
+      qa_target: $user_id
+      qa_reason: Spamming
+      no_repeat_for: 10 seconds
+      no_repeat_key: $rule_name-2
+      allow_everyone_ping: false
+```
+### A simple dehoister
 
 This rule renames users who are attempting to hoist. Hoisting means prepending an exclamation mark to the username with the purpose of showing up at the top of the user list. This rule can also be manually run against every server member (`[p]def warden run`). Trusted users, staff and users who already have a nickname are ignored.
 ```yaml
@@ -772,6 +810,7 @@ if:
 do:
   - set-user-nickname: "no hoisting"
 ```
+### Preventing attachments from new users
 This rule prevents new users (rank 4) from sending attachments. Staff is also notified about the deletion and is being given precise context about where that happened.
 ```yaml
 rank: 4
@@ -784,6 +823,7 @@ do:
   - send-message: [$channel_id, "$user_mention Sorry, you are not allowed to send attachments."]
   - notify-staff-with-embed: ["Attachment removed", "New user $user_mention attempted to send an attachment in $channel_mention\nMessage content, if any: $message\n[Click to jump]($message_link)"]
 ```
+### Countering mass mentions
 This rule bans any user (except trusted users and staff) who mentions at least 15 different people.
 ```yaml
 rank: 2
@@ -795,6 +835,7 @@ do:
   - ban-user-and-delete: 1
   - send-mod-log: "User banned for mentioning too many people."
 ```
+### Taking action after multiple infractions
 The following two rules take advantage of the [heat level](#heat-level) system to kick a user after 3 infractions. Notice the `priority` parameter in the first rule.  
 ```yaml
 rank: 2
