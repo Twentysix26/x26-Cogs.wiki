@@ -827,7 +827,13 @@ if:
 do:
   - delete-user-message:
   - send-message: [$channel_id, "$user_mention Sorry, you are not allowed to send attachments."]
-  - notify-staff-with-embed: ["Attachment removed", "New user $user_mention attempted to send an attachment in $channel_mention\nMessage content, if any: $message\n[Click to jump]($message_link)"]
+  - notify-staff:
+      title: "Attachment removed"
+      content: "A new user attempted to send an attachment"
+      jump_to_ctx_message: true
+      add_ctx_fields: true
+      no_repeat_for: 30 seconds
+      no_repeat_key: $rule_name-1
 ```
 ### Countering mass mentions
 This rule bans any user (except trusted users and staff) who mentions at least 15 different people.
