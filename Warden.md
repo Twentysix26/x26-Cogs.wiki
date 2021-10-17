@@ -204,7 +204,7 @@ do:
   - custom-heat-more-than: ["filter-$user_id", 4] # check if the user triggered this rule 5 or more times
   - if-true: # if they did, ban them
       - ban-user-and-delete: 0
-  - delete-message: # and proceed to delete the message in any case, ban or not
+  - delete-user-message: # and proceed to delete the message in any case, ban or not
 ```
 
 ## Events
