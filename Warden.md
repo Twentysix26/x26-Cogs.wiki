@@ -683,6 +683,8 @@ The user's name
 The user's ID  
 * `$user_mention`  
 The user's mention  
+* `user_avatar_url`  
+The user avatar's url
 * `$user_nickname`  
 The user's nickname. "None" if not set.  
 * `$user_created_at`  
