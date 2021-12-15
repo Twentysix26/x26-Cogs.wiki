@@ -37,3 +37,5 @@ It is possible to act on Defender's standard notifications by [reacting on them]
 - 💨 `:dash:` = Softban
 - 👢 `:boot:` = Kick
 - 👊 `:punch:` = Punish
+
+Pro-tip: you can favorite the emoji of your most used actions on Discord with alt+click
