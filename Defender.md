@@ -24,8 +24,8 @@ Defender doesn't simply target everyone: it categorizes your userbase into diffe
 - **Rank 4** are users who joined less than X days ago and have sent less than Y messages in the server
 
 **Staff** are mods or admins. Those roles are defined in the core settings of Red.  
-**Trusted roles**, as the name suggests, are roles that you trust. Ideally most of your modules / Warden rules won't target this rank.  
-**Helper roles** are users that you trust enough to give them the ability to take care of things while you are unavailable.  
+**Trusted roles**, as the name suggests, are roles that you trust. Ideally most of your modules and Warden rules won't target this rank.  
+**Helper roles** are users that you trust enough to give them the ability to take care of things when you are unavailable.  
 ## How do I configure Defender?
 Defender is very configurable. Each module has a number of settings and while this may seem overwhelming at first, it's easy to navigate each submenu. You can consider `[p]def status` your control panel: the first page will show you the overall status of Defender and what configuration you're missing before being able to start it.  
 The other pages are subdivided in categories, such as auto-modules and manual modules: they will show the current settings (anything that is **bold** can be changed) and, at the bottom, what's the submenu that you should access to change those settings.  
