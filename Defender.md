@@ -23,7 +23,7 @@ Defender doesn't simply target everyone: it categorizes your userbase into diffe
 - **Rank 3** are users who joined less than X days ago
 - **Rank 4** are users who joined less than X days ago and have sent less than Y messages in the server
 
-**Staff** are mods or admins. Those roles are defined in the core settings of Red.
+**Staff** are mods or admins. Those roles are defined in the core settings of Red.  
 **Trusted roles**, as the name suggests, are roles that you trust. Ideally most of your modules / Warden rules won't target this rank.  
 **Helper roles** are users that you trust enough to give them the ability to take care of things while you are unavailable.  
 ## How do I configure Defender?
