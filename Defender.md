@@ -1,4 +1,5 @@
-Defender is a cog packed with functionalities designed to cover all your moderation needs. While you can expect most of the standard settings to be "sane", you'll have to do some reading and tailor everything to your needs.
+Defender is a cog packed with functionalities designed to cover all your moderation needs. While you can expect most of the standard settings to be "sane", you'll have to do some reading and tailor everything to your needs.  
+The docs here are mainly for completion's sake, Defender has been designed to that every information is offered internally through `[p]def status`.
 
 ## What does Defender offer?
 You might have noticed that the cog description doesn't go well into specifics and presents itself as a security suite instead: this is because Defender tries to cover all the common threats that a Discord community can face.  
@@ -29,3 +30,10 @@ Defender doesn't simply target everyone: it categorizes your userbase into diffe
 Defender is very configurable. Each module has a number of settings and while this may seem overwhelming at first, it's easy to navigate each submenu. You can consider `[p]def status` your control panel: the first page will show you the overall status of Defender and what configuration you're missing before being able to start it.  
 The other pages are subdivided in categories, such as auto-modules and manual modules: they will show the current settings (anything that is **bold** can be changed) and, at the bottom, what's the submenu that you should access to change those settings.  
 Still confused? Maybe [this flowchart](https://cdn.discordapp.com/attachments/249915052130435074/920634149356847134/defender_flowchart.png) will help.
+## Quick actions
+It is possible to act on Defender's standard notifications by [reacting on them](https://cdn.discordapp.com/attachments/249915052130435074/920639770147848272/unknown.png). It is also possible to make Warden rules that support this.
+- 🔨 `:hammer:`= Ban
+- 🔂 `:repeat_one:` = Ban with 24 hours message deletion
+- 💨 `:dash:` = Softban
+- 👢 `:boot:` = Kick
+- 👊 `:punch:` = Punish
