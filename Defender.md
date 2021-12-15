@@ -12,7 +12,7 @@ You might have noticed that the cog description doesn't go well into specifics a
 
 Every single one of those _auto modules_ is configurable. You decide who they should target and what they should do if a threat is detected.
 ### Manual modules:
-- **Alert** allows your *helper roles* to report threats to the staff. Upon "ringing the bells" the staff is privately pinged with detailed context as to where the emergency is taking place). Additionally, this module can be configured so that after a certain time with no staff activity the server enters a state of emergency and certain modules (such as *voteout*) are rendered available to helpers.
+- **Alert** allows your *helper roles* to report threats to the staff. Upon "ringing the bells" the staff is privately pinged with detailed context as to where the emergency is taking place. Additionally, this module can be configured so that after a certain time with no staff activity the server enters a state of emergency and certain modules (such as *voteout*) are rendered available to helpers.
 - **Vaporize** is particularly effective against raids. It provides a quick way to ban vast amounts of new users without creating new mod-log entries.
 - **Silence** is able to instantly delete messages from certain ranks. This is particularly useful when a raid is in progress.
 - **Voteout** starts a voting session to expel a user. This module was designed specifically for *emergency mode* so that when the staff is absent *helper roles* are still able to take care of things by themselves.
