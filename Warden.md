@@ -305,7 +305,7 @@ Is `true` if any of the patterns that you list are found in any of the user's ac
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
 **Context:** `user`  
 * `user-status-matches-any`  
-Is `true` if any of the statuses that you list the user's current status  
+Is `true` if any of the statuses that you list are the user's current status  
 **Accepts:** A list of statuses. Can be `online`, `idle`, `dnd` or `offline`  
 **Context:** `user`  
 * `user-created-less-than`  
