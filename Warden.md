@@ -541,7 +541,7 @@ Will issue a bot command as if it was issued by the specified user. The specifie
 **Context:** `Any`  
 **Example:** `issue-command: [2626262626, "ban $user_id User has been banned by Warden's rule $rule_name"]`  
 * `delete-last-message-sent-after`  
-Will delete the last message sent through a Warden action after the specified time. The time must be between 1 and 60 seconds.  
+Will delete the last message sent through a Warden action after the specified time. The time must be between 1 and 15 minutes.  
 **Accepts:** A string representing the time to wait before deleting the message  
 **Context:** `Any`  
 **Example:** `send-message: [$channel_id, I'm going to disappear in 5 seconds!]`  
@@ -679,6 +679,10 @@ The notification channel ID for the server
 The guild's name  
 * `$guild_id`  
 The guild's ID  
+* `$guild_icon_url`  
+The guild's icon url  
+* `$guild_banner_url`  
+The guild's banner url  
 * `$user`  
 The user's name + the discriminator  
 * `$user_name`  
