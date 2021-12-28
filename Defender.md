@@ -1,5 +1,5 @@
 Defender is a cog packed with functionalities designed to cover all your moderation needs. While you can expect most of the standard settings to be "sane", you'll have to do some reading and tailor everything to your needs.  
-The docs here are mainly for completion's sake, Defender has been designed to that every information is offered internally through `[p]def status`.
+The docs here are mainly for completion's sake, Defender has been designed so that every information is offered internally through `[p]def status`.
 
 ## What does Defender offer?
 You might have noticed that the cog description doesn't go well into specifics and presents itself as a security suite instead: this is because Defender tries to cover all the common threats that a Discord community can face.  
