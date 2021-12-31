@@ -731,6 +731,8 @@ The channel category's id, if any
 The channel's [heat level](#heat-level)  
 
 ## Examples
+### Repository
+If you're looking for ready examples or useful templates to start working from check out [the dedicated repository](https://github.com/Twentysix26/warden-rules). Contributions are welcome!
 ### Sending a message
 The following rule is about `send-message`. This action can be used to send messages, which may include an embed, to a variety of destinations. It supports context variables for the destination (edit_message_id too) and the message content / embed.  
 In this example you will notice that this action supports two formats: simple (a YAML list `[ ]`) and more complex (a YAML map `{ }`).  
