@@ -536,10 +536,17 @@ Sets the specified [custom heat level](#custom-heat-level) to 0
 **Accepts:** A string representing the [custom heat level](#custom-heat-level) name. Rule name and IDs [context variables](#context-variables) are available for the name.  
 **Context:** `Any`  
 * `issue-command`  
-Will issue a bot command as if it was issued by the specified user. The specified user must be the rule's author. Issuing a command in a `message` context will make it issue in the same channel as the message's; in any other case the command will be issued in Defender's notification channel.  
-**Accepts:** A list with two elements: a number representing the ID of the rule's author and a string representing the command to issue. The command must not contain the prefix. [Context variables](#context-variables) are supported.  
+Will issue a bot command as if it was issued by the specified user. The specified user must be the rule's author. If no destination is specified issuing a command in a `message` context will make it issue in the same channel as the message's; in any other case the command will be issued in Defender's notification channel.  
+**Accepts:** A list with two elements: a number representing the ID of the rule's author and a string representing the command to issue. The command must not contain the prefix. [Context variables](#context-variables) are supported. The long form of this action also supports a destination.  
 **Context:** `Any`  
-**Example:** `issue-command: [2626262626, "ban $user_id User has been banned by Warden's rule $rule_name"]`  
+**Example:**  
+```yaml
+- issue-command: [2626262626, "ban $user_id User has been banned by Warden's rule $rule_name"]
+- issue-command:
+   issue_as: 2626262626 # User ID
+   command: ping # Command
+   destination: 123456 # Channel ID
+```
 * `delete-last-message-sent-after`  
 Will delete the last message sent through a Warden action after the specified time. The time must be between 1 and 15 minutes.  
 **Accepts:** A string representing the time to wait before deleting the message  
