@@ -769,6 +769,8 @@ do:
       color: 0x59FF00 # Use a HTML color picker for this, with due adjustments: #59FF00 -> 0x59FF00
       fields: [{name: Some, value: might}, {name: think, value: so, inline: false}] # These are the embed fields, you can add more than 2... Or fewer.
       # edit_message_id: 123456 # You can also edit a message by passing a valid message ID here. Empty values will be ignored.
+      # reply_message_id: 123456 # Reply to a message (ID). Must be in the same channel the message is being sent in
+      # ping_on_reply: true # Whether to ping on reply or not
 ```
 ### Notifying the staff
 This rule shows how to use `notify-staff` and its many parameters  
