@@ -241,18 +241,18 @@ Is `true` if any of the patterns that you list are found in the message's conten
 **Example:**  
 ```yaml
 - message-matches-any: ["cat"] # This will only match exactly this word
-# I like cats -> Returns false
-# cat -> Returns true
-# cats -> Returns false
+# I like cats -> Is false
+# cat -> Is true
+# cats -> Is false
 - message-matches-any: ["*cat*"] # The wildcard "*" represents any multiple characters
-# I like cats -> Returns true
-# I like cat -> Returns true
-# I like c4t -> Returns false
+# I like cats -> Is true
+# I like cat -> Is true
+# I like c4t -> Is false
 - message-matches-any: ["*c?t*"] # The wildcard "?" represents any single character
-# I like cats -> Returns true
-# I like cat -> Returns true
-# I like c4t -> Returns true
-# xxxxcatxxxx -> Returns true
+# I like cats -> Is true
+# I like cat -> Is true
+# I like c4t -> Is true
+# xxxxcatxxxx -> Is true
 ```
 * `message-matches-regex`  
 Is `true` if the regex returns a match against the message's content  
@@ -267,15 +267,15 @@ Is `true` if any of the words you list are found in the message. It does what it
 **Example:**  
 ```yaml
 - message-contains-word: ["cat"]
-# I like cats -> Returns false
-# I like cat -> Returns true
-# I like c4t -> Returns false
-# xxxxcatxxxx -> Returns false
+# I like cats -> Is false
+# I like cat -> Is true
+# I like c4t -> Is false
+# xxxxcatxxxx -> Is false
 - message-contains-word: ["c?t"] # The wildcard "?" represents any single character
-# I like cats -> Returns false
-# I like cat -> Returns true
-# I like c4t -> Returns true
-# xxxxcatxxxx -> Returns false
+# I like cats -> Is false
+# I like cat -> Is true
+# I like c4t -> Is true
+# xxxxcatxxxx -> Is false
 ```
 * `message-contains-url`  
 Will check if the message contains a clickable URL.  
