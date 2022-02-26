@@ -235,9 +235,25 @@ do:
 
 ## Conditions
 * `message-matches-any`  
-Is `true` if any of the patterns that you list are found in the message's content  
+Is `true` if any of the patterns that you list are found in the message's content. This kind of searching might be inconvenient in certain use cases: if you prefer to look for whole words instead see the condition `message-contains-word`  
 **Accepts:** A list of patterns. Patterns can make use of wildcards such as `*` and `?`  
 **Context:** `message`  
+**Example:**  
+```yaml
+- message-matches-any: ["cat"] # This will only match exactly this word
+# I like cats -> Returns false
+# cat -> Returns true
+# cats -> Returns false
+- message-matches-any: ["*cat*"] # The wildcard "*" represents any multiple characters
+# I like cats -> Returns true
+# I like cat -> Returns true
+# I like c4t -> Returns false
+- message-matches-any: ["*c?t*"] # The wildcard "?" represents any single character
+# I like cats -> Returns true
+# I like cat -> Returns true
+# I like c4t -> Returns true
+# xxxxcatxxxx -> Returns true
+```
 * `message-matches-regex`  
 Is `true` if the regex returns a match against the message's content  
 **Accepts:** A string representing a regular expression. Remember that `\` must be escaped: turn all `\` characters to `\\` when entering the rule.  
@@ -246,6 +262,21 @@ Is `true` if the regex returns a match against the message's content
 Will check if the message contains an attachment  
 **Accepts:** A bool (true or false)    
 **Context:** `message`  
+* `message-contains-word`  
+Is `true` if any of the words you list are found in the message. It does what it is most commonly know "whole word search". Patterns are supported  
+**Example:**  
+```yaml
+- message-contains-word: ["cat"]
+# I like cats -> Returns false
+# I like cat -> Returns true
+# I like c4t -> Returns false
+# xxxxcatxxxx -> Returns false
+- message-contains-word: ["c?t"] # The wildcard "?" represents any single character
+# I like cats -> Returns false
+# I like cat -> Returns true
+# I like c4t -> Returns true
+# xxxxcatxxxx -> Returns false
+```
 * `message-contains-url`  
 Will check if the message contains a clickable URL.  
 Note: URLs lacking a protocol (http/https) will not be detected.  
@@ -694,6 +725,8 @@ The guild's banner url
 The user's name + the discriminator  
 * `$user_name`  
 The user's name  
+* `$user_display`  
+The user's name or nickname, if one is set  
 * `$user_id`  
 The user's ID  
 * `$user_mention`  
