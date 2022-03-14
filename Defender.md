@@ -1,1 +1,1 @@
-[The documentation has moved!](https://twentysix26.github.io/defender-docs/)
+[Click here to open the new documentation](https://twentysix26.github.io/defender-docs/)
